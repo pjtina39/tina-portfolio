@@ -1,48 +1,48 @@
-# Career Intelligence Platform
+# Tina's portfolio
 
-A personal portfolio and an explainable AI job-match engine, both powered by one
-structured career knowledge base.
+A personal portfolio: experience, plus a gallery of projects with case studies and
+version histories.
 
 - **Portfolio** (`/`): experience, projects and skills, rendered from `src/data/profile.json`.
-- **Job match demo** (`/match`): paste a job ad, get a 0–100 fit score with evidence for every requirement.
-- **System design** (`/architecture`): architecture, CI/CD flow, design decisions and roadmap.
+- **Projects** (`/projects`): gallery of personal projects, each with a case study and version history, from `src/data/projects/`.
 
 ## Architecture in one paragraph
 
-`profile.json` (roles, projects, skills, and *highlights* tagged with the skills they prove)
-is bundled at build time. Portfolio pages are prerendered and served from Vercel's CDN.
-`POST /api/match` is a serverless function that runs `src/lib/matcher.ts`:
-extract requirements from the ad (must vs nice-to-have) → retrieve tagged evidence →
-grade each skill (evidenced / claimed / missing) → weighted score. The matcher is pure
-TypeScript with no network calls, so it is deterministic and unit-tested in CI.
+`profile.json` and the files in `src/data/projects/` are bundled at build time. Every page
+is prerendered as static HTML and served from Vercel's CDN; there is no server code.
 
 ## Run locally
 
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm test             # unit tests for the match engine
+npm test             # unit tests (none yet; passes when there are no test files)
 npm run lint && npm run typecheck && npm run build   # same checks as CI
 ```
 
 ## Edit your profile
 
-Everything personal is in `src/data/profile.json`. Each highlight lists the skill ids it
-proves (ids are in `src/lib/taxonomy.ts`). Remove `"placeholder": true` once the content
+Everything personal is in `src/data/profile.json`. Remove `"placeholder": true` once the content
 is real, and the draft banner disappears.
 
 **Only public content goes in this file.** Private CVs, salary notes and application
 history belong in `/private/` (git-ignored) or, later, a private database.
 
-## API
+## Add a project
 
-```bash
-curl -X POST https://<your-site>/api/match \
-  -H 'Content-Type: application/json' \
-  -d '{"jobAd": "Requirements\nPython, LLMs, CI/CD"}'
-```
+The gallery (`/projects`) and every project page (`/projects/<slug>`) are built from
+one file per project in `src/data/projects/`. No page code changes per project.
 
-Returns `{ score, verdict, summary, matches[{skill, priority, strength, evidence[]}], gaps[] }`.
+1. Copy `src/data/projects/find-my-next-job.ts` to `src/data/projects/<new-slug>.ts` and fill it in.
+   Leave out `caseStudy` to show the "coming soon" placeholder; set `published: false` for a draft.
+2. Import it in `src/lib/projects.ts` and add it to the `all` list.
+3. Open a pull request. CI type-checks the file against `PortfolioProject` (`src/lib/types.ts`),
+   Vercel gives a preview link, and merging publishes it.
+
+Only public, approved content goes in these files: no employer names or private data.
+
+At least one project must be published: with Cache Components on, `next build` fails if
+`generateStaticParams` in `src/app/projects/[slug]/page.tsx` returns an empty list.
 
 ## Deploy
 

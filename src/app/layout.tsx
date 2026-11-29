@@ -11,7 +11,7 @@ const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"
 export const metadata: Metadata = {
   title: "Tina · AI Researcher and Forward Deployed Engineer",
   description:
-    "Portfolio and career intelligence platform: experience, projects and a live AI job-match demo.",
+    "Portfolio: experience, projects, case studies and how each project evolved.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
