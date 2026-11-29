@@ -3,7 +3,6 @@ import profileJson from "@/data/profile.json";
 import type { Profile } from "@/lib/types";
 import { HeroVisual } from "@/components/HeroVisual";
 import { Journey } from "@/components/Journey";
-import { MatchPreview } from "@/components/MatchPreview";
 import { Reveal } from "@/components/Reveal";
 
 const profile = profileJson as Profile;
@@ -35,11 +34,8 @@ export default function Home() {
           </h1>
           <p className="mt-8 max-w-lg font-serif text-xl leading-relaxed text-slate-600">{profile.intro ?? profile.summary}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
-            <Link href="/match" className="rounded-full bg-[#1b2a4a] px-6 py-3 font-medium text-[#f8f6f1] transition hover:-translate-y-0.5 hover:bg-[#2a3d66]">
-              Try the job-match demo
-            </Link>
-            <Link href="/architecture" className="border-b-2 border-[#8a5a24] pb-1 text-[#1b2a4a] hover:text-[#8a5a24]">
-              Read the system design
+            <Link href="/projects" className="rounded-full bg-[#1b2a4a] px-6 py-3 font-medium text-[#f8f6f1] transition hover:-translate-y-0.5 hover:bg-[#2a3d66]">
+              See my projects
             </Link>
           </div>
           <div className="mt-6 flex gap-5 text-sm">
@@ -87,14 +83,6 @@ export default function Home() {
         </Reveal>
       )}
 
-      <Reveal>
-        <section>
-          <p className="text-xs uppercase tracking-[0.25em] text-[#8a5a24]">Built for this interview</p>
-          <h2 className="mt-3 mb-10 font-serif text-4xl text-[#1b2a4a]">Do I fit your role? Ask the system.</h2>
-          <MatchPreview />
-        </section>
-      </Reveal>
-
       {profile.featured && (
         <Section title="Selected work">
           <div className="grid gap-5 md:grid-cols-2">
@@ -115,6 +103,9 @@ export default function Home() {
               );
             })}
           </div>
+          <Link href="/projects" className="mt-8 inline-block border-b-2 border-[#8a5a24] pb-1 text-sm text-[#1b2a4a] hover:text-[#8a5a24]">
+            All projects →
+          </Link>
         </Section>
       )}
 

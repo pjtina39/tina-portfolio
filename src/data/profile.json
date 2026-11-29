@@ -87,15 +87,6 @@
         "Benchmarking",
         "AWS"
       ]
-    },
-    {
-      "title": "This site",
-      "blurb": "Portfolio and job-match engine on one knowledge base, shipped with CI/CD on Vercel.",
-      "tags": [
-        "Next.js",
-        "System design"
-      ],
-      "url": "/architecture"
     }
   ],
   "toolkit": [
@@ -418,7 +409,6 @@
       "id": "career-platform",
       "name": "Career Intelligence Platform (this site)",
       "summary": "A shared career knowledge base that powers both this portfolio and an AI job-match engine, deployed with CI/CD on Vercel.",
-      "url": "/architecture",
       "highlights": [
         {
           "text": "Designed a modular system: one structured knowledge base feeds a public portfolio and a matching API, with private data kept out of the public repo.",

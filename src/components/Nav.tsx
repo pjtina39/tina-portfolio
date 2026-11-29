@@ -2,8 +2,7 @@ import Link from "next/link";
 
 const links = [
   { href: "/", label: "Work" },
-  { href: "/match", label: "Job match" },
-  { href: "/architecture", label: "System design" },
+  { href: "/projects", label: "Projects" },
 ];
 
 export function Nav() {

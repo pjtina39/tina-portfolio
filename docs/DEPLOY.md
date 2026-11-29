@@ -15,7 +15,7 @@ change is *good*; Vercel decides where it *runs*.
 
 1. **Import the repo in Vercel.** vercel.com → Add New → Project → pick `career-platform` → Import.
    Vercel detects Next.js; leave build settings as default. Click Deploy.
-2. **Check the URL** Vercel gives you (`career-platform-xxx.vercel.app`). Open `/match` and run the sample ad.
+2. **Check the URL** Vercel gives you (`career-platform-xxx.vercel.app`). Open `/projects` and click through to a project page.
 3. **Protect `main`** (GitHub → Settings → Branches → Add rule for `main`):
    require a pull request, and require the `CI / check` status to pass.
    Now nothing reaches production without green checks.
@@ -41,11 +41,10 @@ Production and Preview. Read it only in server code (`process.env.ANTHROPIC_API_
 
 ## Interview talking points
 
-- **Why this architecture?** One source of truth (the knowledge base), two consumers
-  (public site, private agent), a stable API contract between them. Static where possible,
-  serverless where logic or secrets are needed.
-- **How do you know it works?** Unit tests on the match engine run on every PR; a red
-  check blocks the merge; every PR has a clickable preview before production.
+- **Why this architecture?** Content lives in typed data files (one per project), and one
+  page template renders them all, so adding a project needs no page code. Every page is static.
+- **How do you know it works?** Lint, type checks (which validate every project file) and the
+  build run on every PR; a red check blocks the merge; every PR has a clickable preview before production.
 - **How would you take this to a client?** Same shape on their cloud: containerised API,
   managed Postgres + pgvector for retrieval, secrets in Key Vault / Secrets Manager, SSO in
   front, and an evaluation set in CI so a model change ships only if it beats the baseline.
