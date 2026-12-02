@@ -2,10 +2,11 @@
 
 /*
  * Design: a four colour palette of traditional Chinese colours.
- *   玄 mysterious black #622A1D (dark): text, header, footer, Contact band, shadows
+ *   玄 mysterious black #622A1D (dark): text, and the header, hero, Contact and footer
  *   月白 moon white #D6ECF0 (light): page and Projects band, with lighter tints for cards
- *   朱 vermilion #FF4C00 (primary): main button, active link, seal, small marks
- *   墨灰 ink gray #758A99 (secondary): hero band, labels, hairlines
+ *   朱 vermilion #FF4C00 (primary): main button, active link, small marks
+ *   墨灰 ink gray #758A99 (secondary): labels, hairlines
+ * The seal uses a deeper cinnabar #C8371D so it sits calmly on the dark brown.
  */
 @theme inline {
   --font-sans: var(--font-inter);
@@ -19,7 +20,7 @@
   --color-ink: #622a1d;
   --color-ink-soft: #5b3e37;
   --color-ink-faint: #5e707d;
-  --color-navy: #622a1d;
+  --color-navy: #ff4c00;
   --color-celadon: #758a99;
   --color-celadon-wash: #d6ecf0;
   --color-celadon-deep: #4e5f6b;
@@ -28,12 +29,14 @@
   --color-inkgray: #758a99;
   --color-pop: #ff4c00;
   --color-cherry: #ff4c00;
+  --color-seal: #c8371d;
+  --color-seal-ink: #f4f1ea;
   --color-rule: #c3d0d6;
   /* Section colours, so each band can take its own palette colour. */
   --color-chrome: #622a1d; /* header and footer */
-  --color-hero: #758a99;
+  --color-hero: #622a1d;
   --color-hero-name: #ffffff;
-  --color-hero-ink: #622a1d;
+  --color-hero-ink: #d6ecf0;
   --color-band: #d6ecf0; /* Projects band */
   --color-contact: #622a1d;
 }
