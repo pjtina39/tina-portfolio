@@ -29,6 +29,13 @@
   --color-pop: #ff4c00;
   --color-cherry: #ff4c00;
   --color-rule: #c3d0d6;
+  /* Section colours, so each band can take its own palette colour. */
+  --color-chrome: #622a1d; /* header and footer */
+  --color-hero: #758a99;
+  --color-hero-name: #ffffff;
+  --color-hero-ink: #622a1d;
+  --color-band: #d6ecf0; /* Projects band */
+  --color-contact: #622a1d;
 }
 
 html {

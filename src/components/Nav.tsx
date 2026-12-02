@@ -45,7 +45,7 @@ export function Nav() {
   }
 
   return (
-    <header ref={watch} className="sticky top-0 z-20 border-b border-ink bg-ink">
+    <header ref={watch} className="sticky top-0 z-20 border-b border-chrome bg-chrome">
       <nav aria-label="Sections" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
         {/* "#top" scrolls to the top of the page without needing a target element. */}
         <a href="#top" aria-label="Tina Zeng, back to top" className="block shrink-0">

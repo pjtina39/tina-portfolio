@@ -9,7 +9,7 @@
 export function Seal({ size = 34, className = "" }: { size?: number; className?: string }) {
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} className={className} aria-hidden>
-      <rect x="2" y="2" width="96" height="96" fill="#ff4c00" />
+      <rect x="2" y="2" width="96" height="96" fill="var(--color-cherry)" />
       <g fill="none" stroke="#ffffff" strokeLinecap="round" strokeLinejoin="round">
         <rect x="9" y="9" width="82" height="82" strokeWidth="2" />
         <g strokeWidth="4.6">
