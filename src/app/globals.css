@@ -1,91 +1,40 @@
 @import "tailwindcss";
 
 /*
- * Palette. The base is warm cream stone with a near-black dark, calm and
- * minimal. Five Song dynasty colours are the bold accents:
- *   heaven-water jade #5AA4AE, moon white #D6ECF0, ink gray #758A99,
- *   pale yellow #F0C239, blue white #C0EBD7
- * Tokens:
- *   paper / jasmine   page and card backgrounds
- *   ink               text colour (and its softer steps)
- *   band / btn        fills behind the numbers band and the main button
- *   tag / tag-text    the solid label on About me, The journey and Projects
- *   celadon           jade, with a wash for badges and a deep step for small text
- *   pop               pale yellow: marker stroke, edges, the active timeline point
- * `data-theme` on <html> switches between the options being compared.
+ * Design: a ruled page. Warm cream stone with a deep navy ink, set like a
+ * printed book. Fine vertical rules on the dark panels are both the column
+ * rules of a Song woodblock page and a British pinstripe.
+ * Song colours are the accents:
+ *   heaven-water jade #5AA4AE   section labels, rules, the button shadow
+ *   moon white        #D6ECF0   the Projects band, text on dark panels
+ *   ink gray          #758A99   hairlines and quiet marks
+ *   pale yellow       #F0C239   highlight on key words, active states
+ *   blue white        #C0EBD7   status badges
  * The TZ seal in the header stays vermilion.
  */
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-garamond);
+  --font-serif: var(--font-baskerville);
   --font-uncial: var(--font-uncial-antiqua);
 }
 
-/* A: warm stone with near-black. */
 @theme {
   --color-paper: #f3ede2;
   --color-jasmine: #fbf8f2;
-  --color-ink: #1d1b18;
-  --color-ink-soft: #45413a;
-  --color-ink-faint: #6a655b;
-  --color-band: #1d1b18;
-  --color-btn: #1d1b18;
-  --color-btn-hover: #38342e;
-  --color-btn-text: #fbf8f2;
-  --color-tag: #5aa4ae;
-  --color-tag-text: #10201f;
+  --color-ink: #0f1b2d;
+  --color-ink-soft: #3a4556;
+  --color-ink-faint: #5d6877;
+  --color-navy: #0f1b2d;
+  --color-navy-lift: #1c2c45;
   --color-celadon: #5aa4ae;
   --color-celadon-wash: #d6ecf0;
-  --color-celadon-deep: #256670;
+  --color-celadon-deep: #1f5f69;
+  --color-moon: #d6ecf0;
+  --color-bluewhite: #c0ebd7;
+  --color-inkgray: #758a99;
   --color-pop: #f0c239;
-  --color-band-accent: #f0c239;
-  --color-band-text: #d6ecf0;
-  --color-rule: #d8cfbf;
-  --wash: rgb(192 235 215 / 0.45);
-}
-
-/* B: warm stone with Oxford blue as the dark. */
-html[data-theme="blue"] {
-  --color-ink: #002147;
-  --color-ink-soft: #33475c;
-  --color-ink-faint: #5b6673;
-  --color-band: #002147;
-  --color-btn: #002147;
-  --color-btn-hover: #0b356b;
-}
-
-/* C: warm stone with a jade numbers band and button. */
-html[data-theme="jade"] {
-  --color-band: #256670;
-  --color-btn: #256670;
-  --color-btn-hover: #2f7c87;
-  --color-tag: #f0c239;
-  --color-tag-text: #1d1b18;
-}
-
-/* D: night. Near-black page, cream text, the Song colours as light. */
-html[data-theme="night"] {
-  --color-paper: #141210;
-  --color-jasmine: #1e1b18;
-  --color-ink: #f1e9da;
-  --color-ink-soft: #cfc6b6;
-  --color-ink-faint: #a39b8d;
-  --color-band: #1f5560;
-  --color-btn: #f0c239;
-  --color-btn-hover: #f6d466;
-  --color-btn-text: #141210;
-  --color-celadon-wash: #1d3438;
-  --color-celadon-deep: #7cc0c9;
-  --color-rule: #3a352e;
-  --wash: rgb(90 164 174 / 0.16);
-}
-html[data-theme="night"] .emph { color: #141210; background: linear-gradient(transparent 20%, var(--color-pop) 20% 94%, transparent 94%); padding: 0 0.12em; }
-html[data-theme="night"] .illuminated::first-letter { color: #141210; background: var(--color-celadon); border-color: var(--color-celadon); box-shadow: inset 0 0 0 3px var(--color-celadon), inset 0 0 0 4px #141210, 4px 4px 0 var(--color-pop); }
-
-.emph {
-  color: var(--color-ink);
-  background: linear-gradient(transparent 62%, var(--color-pop) 62% 92%, transparent 92%);
+  --color-rule: #d5ccbb;
 }
 
 html {
@@ -93,12 +42,9 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Paper: one soft wash of colour in the top corner. */
 body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   background-color: var(--color-paper);
-  background-image: radial-gradient(ellipse 70% 45% at 90% -10%, var(--wash), transparent 70%);
-  background-attachment: fixed;
 }
 
 /*
@@ -113,38 +59,30 @@ html {
 a, button { cursor: pointer; }
 
 ::selection {
-  background: var(--color-celadon-wash);
-  color: var(--color-ink);
+  background: var(--color-pop);
+  color: var(--color-navy);
 }
 
-/* Illuminated initial: an uncial capital in white on the dark colour, ruled and edged in the accent colour. */
-.illuminated::first-letter {
-  float: left;
-  font-family: var(--font-uncial-antiqua), serif;
-  font-size: 3.6em;
-  line-height: 0.9;
-  padding: 0.12em 0.16em 0.06em;
-  margin: 0.08em 0.18em 0 0;
-  color: var(--color-jasmine);
-  background: var(--color-btn);
-  border: 1px solid var(--color-btn);
-  box-shadow: inset 0 0 0 3px var(--color-btn), inset 0 0 0 4px var(--color-pop), 4px 4px 0 var(--color-pop);
+/* Highlight on key words: a solid pale yellow block behind the text. */
+.emph {
+  font-style: italic;
+  color: var(--color-navy);
+  background: var(--color-pop);
+  padding: 0 0.14em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
-/* Song wave pattern: rows of overlapping arcs, drawn in CSS. */
-.waves {
-  background-color: var(--color-band);
-  background-image:
-    radial-gradient(circle at 50% 100%, transparent 13px, rgb(214 236 240 / 0.14) 13px 14px, transparent 14px 19px, rgb(214 236 240 / 0.1) 19px 20px, transparent 20px),
-    radial-gradient(circle at 50% 100%, transparent 13px, rgb(214 236 240 / 0.14) 13px 14px, transparent 14px 19px, rgb(214 236 240 / 0.1) 19px 20px, transparent 20px);
-  background-size: 48px 24px;
-  background-position: 0 0, 24px 12px;
+/* Fine vertical rules for dark panels: woodblock column rules, or a pinstripe. */
+.ruled {
+  background-color: var(--color-navy);
+  background-image: repeating-linear-gradient(90deg, transparent 0 71px, rgb(214 236 240 / 0.07) 71px 72px);
 }
 
-/* Manuscript ruling: a double rule, ink over celadon. */
-.double-rule {
-  border-top: 1px solid var(--color-ink);
-  background: linear-gradient(var(--color-celadon), var(--color-celadon)) left 3px top / 100% 1px no-repeat;
+/* The same rules, in ink gray, for the moon white band. */
+.ruled-light {
+  background-color: var(--color-moon);
+  background-image: repeating-linear-gradient(90deg, transparent 0 71px, rgb(117 138 153 / 0.16) 71px 72px);
 }
 
 /* ---------- motion ---------- */

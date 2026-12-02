@@ -20,22 +20,24 @@ export function ProjectGallery({ projects }: { projects: PortfolioProject[] }) {
 
   return (
     <>
-      <div className="grid gap-5 md:grid-cols-2">
-        {projects.map((p) => (
+      <div className="grid gap-8 md:grid-cols-2">
+        {projects.map((p, i) => (
           // The card is one button; the GitHub link sits above it with z-10 so
           // it stays a separate link instead of a link inside a button.
-          <article key={p.slug} className="group relative flex h-full flex-col border border-rule bg-jasmine p-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_-16px_rgba(31,36,38,0.35)]">
-            <span aria-hidden className="absolute left-0 top-0 h-full w-[3px] bg-celadon transition-colors group-hover:bg-pop" />
-            <span className="self-start bg-celadon-wash px-3 py-1 text-[11px] uppercase tracking-[0.15em] text-celadon-deep">{statusLabel[p.status]}</span>
-            <h3 className="mt-4 font-serif text-2xl text-ink">
+          <article key={p.slug} className="group relative flex h-full flex-col border border-ink bg-jasmine p-7 shadow-[6px_6px_0_var(--color-navy)] transition duration-200 hover:-translate-y-1 hover:shadow-[10px_10px_0_var(--color-celadon)]">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs text-celadon-deep">{String(i + 1).padStart(2, "0")}</span>
+              <span className="border border-ink bg-bluewhite px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-navy">{statusLabel[p.status]}</span>
+            </div>
+            <h3 className="mt-5 font-serif text-2xl leading-snug text-ink">
               <button type="button" onClick={() => setOpenSlug(p.slug)} className="text-left after:absolute after:inset-0">
                 {p.title}
               </button>
             </h3>
             <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{p.intro}</p>
             <p className="mt-5 text-[11px] uppercase tracking-[0.15em] text-celadon-deep">{p.tags.join(" · ")}</p>
-            <div className="mt-5 flex items-center justify-between text-sm">
-              <span className="text-ink group-hover:text-celadon-deep">Read the case study →</span>
+            <div className="mt-5 flex items-center justify-between border-t border-rule pt-4 text-sm">
+              <span className="font-medium text-ink"><span className="border-b-2 border-pop pb-0.5">Read the case study</span> →</span>
               {p.github && (
                 <a href={p.github} className="relative z-10 text-ink-faint hover:text-celadon-deep">
                   GitHub ↗
@@ -54,12 +56,12 @@ export function ProjectGallery({ projects }: { projects: PortfolioProject[] }) {
             if (e.target === e.currentTarget) e.currentTarget.close();
           }}
           aria-label={`${open.title} case study`}
-          className="m-auto max-h-[92vh] w-[min(64rem,calc(100vw-2rem))] overflow-y-auto border border-rule bg-paper p-0 text-ink shadow-[0_30px_80px_-30px_rgba(31,36,38,0.6)] backdrop:bg-black/55 backdrop:backdrop-blur-[2px]"
+          className="m-auto max-h-[92vh] w-[min(64rem,calc(100vw-2rem))] overflow-y-auto border-2 border-ink bg-paper p-0 text-ink shadow-[10px_10px_0_var(--color-celadon)] backdrop:bg-navy/70 backdrop:backdrop-blur-[2px]"
         >
-          <div className="h-[3px] bg-pop" />
+          <div className="h-[6px] bg-navy" />
           <div className="relative px-6 py-10 md:px-12">
             <form method="dialog" className="absolute right-4 top-4">
-              <button className="border border-rule bg-jasmine px-3 py-1.5 text-sm text-ink-soft hover:border-celadon-deep hover:text-celadon-deep">Close ✕</button>
+              <button className="border border-ink bg-jasmine px-3 py-1.5 text-sm font-medium text-ink hover:bg-pop">Close ✕</button>
             </form>
             <CaseStudy project={open} />
           </div>

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { EB_Garamond, Geist, Geist_Mono, Uncial_Antiqua } from "next/font/google";
+import { Geist, Geist_Mono, Libre_Baskerville, Uncial_Antiqua } from "next/font/google";
 import { Nav } from "@/components/Nav";
-import { Ornament } from "@/components/Ornament";
-import { ReviewPicker } from "@/components/ReviewPicker";
+import { Seal } from "@/components/Seal";
 import { PlaceholderBanner } from "@/components/PlaceholderBanner";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const garamond = EB_Garamond({ variable: "--font-garamond", subsets: ["latin"], style: ["normal", "italic"] });
+// Baskerville: an English book face from the 1750s, for the headings.
+const baskerville = Libre_Baskerville({ variable: "--font-baskerville", subsets: ["latin"], weight: ["400", "700"], style: ["normal", "italic"] });
 const uncial = Uncial_Antiqua({ variable: "--font-uncial-antiqua", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
@@ -19,15 +19,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${garamond.variable} ${uncial.variable} h-full antialiased`}>
-      <body className="relative isolate flex min-h-full flex-col overflow-x-clip text-ink">
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${baskerville.variable} ${uncial.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col overflow-x-clip text-ink">
         <PlaceholderBanner />
         <Nav />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-16">{children}</main>
-        <footer className="mx-auto w-full max-w-5xl px-6 pb-12">
-          <Ornament />
-          <ReviewPicker />
-          <p className="mt-8 text-xs text-ink-faint">Built with Next.js and TypeScript · Deployed on Vercel via GitHub Actions CI</p>
+        <main className="flex-1">{children}</main>
+        <footer className="ruled text-moon">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-10">
+            <p className="flex items-center gap-3 font-serif text-lg text-jasmine">
+              <Seal size={26} />
+              Tina Zeng
+            </p>
+            <p className="text-xs text-moon/70">Built with Next.js and TypeScript · Deployed on Vercel via GitHub Actions CI</p>
+          </div>
         </footer>
       </body>
     </html>

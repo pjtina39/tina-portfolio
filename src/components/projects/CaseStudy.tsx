@@ -9,7 +9,7 @@ const caseStudyHeadings = [
 ] as const;
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="double-rule pt-8 font-serif text-3xl text-ink">{children}</h3>;
+  return <h3 className="border-t-2 border-ink pt-6 font-serif text-3xl text-ink">{children}</h3>;
 }
 
 function SubHeading({ children }: { children: React.ReactNode }) {
@@ -22,15 +22,15 @@ export function CaseStudy({ project }: { project: PortfolioProject }) {
     <div className="space-y-12">
       <section>
         <div className="flex flex-wrap items-center gap-3">
-          <span className="bg-celadon-wash px-3 py-1 text-[11px] uppercase tracking-[0.15em] text-celadon-deep">{statusLabel[project.status]}</span>
+          <span className="border border-ink bg-bluewhite px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-navy">{statusLabel[project.status]}</span>
           {project.github && (
             <a href={project.github} className="text-sm text-ink-faint hover:text-celadon-deep">
               GitHub ↗
             </a>
           )}
         </div>
-        <h2 className="mt-4 font-serif text-4xl tracking-tight text-ink md:text-5xl">{project.title}</h2>
-        <p className="mt-4 max-w-2xl font-serif text-xl leading-relaxed text-ink-soft">{project.intro}</p>
+        <h2 className="mt-4 font-serif text-3xl leading-tight tracking-tight text-ink md:text-4xl">{project.title}</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">{project.intro}</p>
         <p className="mt-5 text-[11px] uppercase tracking-[0.15em] text-celadon-deep">{project.tags.join(" · ")}</p>
       </section>
 
@@ -38,7 +38,7 @@ export function CaseStudy({ project }: { project: PortfolioProject }) {
         <SectionHeading>Case study</SectionHeading>
         <dl className="mt-6 grid gap-6 md:grid-cols-2">
           {caseStudyHeadings.map(([key, label]) => (
-            <div key={key} className="border border-rule bg-jasmine p-6">
+            <div key={key} className="border border-ink bg-jasmine p-6">
               <dt className="font-serif text-xl text-ink">{label}</dt>
               <dd className={`mt-2 leading-relaxed ${project.caseStudy ? "text-ink-soft" : "italic text-ink-faint"}`}>
                 {project.caseStudy?.[key] ?? "Coming soon."}
@@ -54,7 +54,7 @@ export function CaseStudy({ project }: { project: PortfolioProject }) {
           <ol className="mt-8 space-y-12 border-l border-celadon pl-8">
             {project.versions.map((v) => (
               <li key={v.version} className="relative">
-                <span className="absolute -left-[38px] top-2 h-3 w-3 rotate-45 bg-pop" />
+                <span className="absolute -left-[38px] top-2 h-3 w-3 border border-ink bg-pop" />
                 <p className="text-sm text-ink-faint">
                   <span className="font-medium text-celadon-deep">{v.version}</span> · {v.date}
                 </p>
