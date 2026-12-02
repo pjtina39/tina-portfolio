@@ -5,8 +5,8 @@ import { getProjects } from "@/lib/projects";
 
 const profile = profileJson as Profile;
 
-/** One palette colour for the bar on each toolkit card: jade, pale yellow, deep blue, blue white, cherry red. */
-const toolkitColours = ["#5aa4ae", "#f0c239", "#1d405c", "#c0ebd7", "#8f1d22"];
+/** One palette colour for the bar on each toolkit card: ink gray, vermilion, mysterious black, moon white, vermilion. */
+const toolkitColours = ["#758a99", "#ff4c00", "#622a1d", "#d6ecf0", "#ff4c00"];
 
 const container = "mx-auto w-full max-w-6xl px-6";
 
