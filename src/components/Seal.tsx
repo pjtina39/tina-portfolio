@@ -1,12 +1,12 @@
-// A vermilion name seal, the way a Chinese painter signs a scroll.
+// A black and white name seal, the way a Chinese painter signs a scroll.
 // The form is 曾 (Zeng) in small seal script, drawn here as strokes. The
 // inner strokes of its two boxes are replaced by a T and a Z, so the seal
 // reads as the family name and the initials at once.
 //
 // The outline is a perfect square with a straight inner border. Inside it,
 // two filters give the look of a stamp: "seal-block" leaves specks where the
-// ink missed the paper, and "seal-cut" lets red break into the carved lines.
-// A plain red frame drawn on top keeps the outer edge crisp. Both seals on
+// ink missed the paper, and "seal-cut" lets white break into the carved lines.
+// A plain white frame drawn on top keeps the outer edge crisp. Both seals on
 // the page share the same filter ids on purpose.
 
 export function Seal({ size = 34, className = "" }: { size?: number; className?: string }) {
@@ -24,9 +24,9 @@ export function Seal({ size = 34, className = "" }: { size?: number; className?:
           <feComposite in="SourceGraphic" in2="gaps" operator="out" />
         </filter>
       </defs>
-      <rect x="2" y="2" width="96" height="96" fill="#c22a2e" filter="url(#seal-block)" />
-      <rect x="3.5" y="3.5" width="93" height="93" fill="none" stroke="#c22a2e" strokeWidth="3" />
-      <g fill="none" stroke="#fdfcf8" strokeLinecap="round" strokeLinejoin="round" filter="url(#seal-cut)">
+      <rect x="2" y="2" width="96" height="96" fill="#ffffff" filter="url(#seal-block)" />
+      <rect x="3.5" y="3.5" width="93" height="93" fill="none" stroke="#ffffff" strokeWidth="3" />
+      <g fill="none" stroke="#151d29" strokeLinecap="round" strokeLinejoin="round" filter="url(#seal-cut)">
         <rect x="9" y="9" width="82" height="82" strokeWidth="2" />
         <g strokeWidth="4.6">
           {/* the two top strokes */}
