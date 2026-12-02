@@ -9,7 +9,10 @@ export interface Profile {
   tagline?: string;
   intro?: string;
   metrics?: { value: string; to?: string; label: string }[];
-  journey?: { year: string; title: string; text: string }[];
+  /** Short personal story told on the home page, one string per paragraph. */
+  story?: { title: string; paragraphs: string[] };
+  /** Timeline. `place` marks where each step happened (shown as a small label). */
+  journey?: { year: string; title: string; text: string; place?: string }[];
   featured?: { title: string; blurb: string; tags: string[]; url?: string }[];
   toolkit?: string[];
   location: string;

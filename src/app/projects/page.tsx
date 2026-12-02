@@ -9,9 +9,9 @@ export default function ProjectsPage() {
   return (
     <div className="space-y-12">
       <section>
-        <p className="text-xs uppercase tracking-[0.25em] text-[#8a5a24]">Projects</p>
-        <h1 className="mt-3 font-serif text-5xl tracking-tight text-[#1b2a4a]">What I&apos;m building</h1>
-        <p className="mt-4 max-w-2xl text-slate-600">
+        <p className="text-xs uppercase tracking-[0.25em] text-celadon-deep">Projects</p>
+        <h1 className="mt-3 font-serif text-5xl tracking-tight text-ink">What I&apos;m building</h1>
+        <p className="mt-4 max-w-2xl text-ink-soft">
           Personal projects, each with a case study and a record of how it changed from version to version.
         </p>
       </section>
@@ -23,22 +23,22 @@ export default function ProjectsPage() {
           // `after:absolute after:inset-0`, and the GitHub link sits above it with `z-10`.
           <article
             key={p.slug}
-            className="relative flex h-full flex-col rounded-2xl border border-[#e6e1d6] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_-12px_rgba(27,42,74,0.25)]"
+            className="relative flex h-full flex-col border border-rule bg-jasmine p-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_-12px_rgba(31,36,38,0.3)]"
           >
-            <span className="self-start rounded-full bg-[#f6efe4] px-3 py-1 text-[11px] uppercase tracking-[0.15em] text-[#8a5a24]">
+            <span className="self-start bg-celadon-wash px-3 py-1 text-[11px] uppercase tracking-[0.15em] text-celadon-deep">
               {statusLabel[p.status]}
             </span>
-            <h2 className="mt-4 font-serif text-2xl text-[#1b2a4a]">
+            <h2 className="mt-4 font-serif text-2xl text-ink">
               <Link href={`/projects/${p.slug}`} className="after:absolute after:inset-0">
                 {p.title}
               </Link>
             </h2>
-            <p className="mt-3 flex-1 leading-relaxed text-slate-600">{p.intro}</p>
-            <p className="mt-5 text-[11px] uppercase tracking-[0.15em] text-[#8a5a24]">{p.tags.join(" · ")}</p>
+            <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{p.intro}</p>
+            <p className="mt-5 text-[11px] uppercase tracking-[0.15em] text-celadon-deep">{p.tags.join(" · ")}</p>
             <div className="mt-5 flex items-center justify-between text-sm">
-              <span className="text-[#1b2a4a]">Read more →</span>
+              <span className="text-ink">Read more →</span>
               {p.github && (
-                <a href={p.github} className="relative z-10 text-slate-500 hover:text-[#1b2a4a]">
+                <a href={p.github} className="relative z-10 text-ink-faint hover:text-celadon-deep">
                   GitHub ↗
                 </a>
               )}
