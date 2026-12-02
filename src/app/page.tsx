@@ -81,10 +81,13 @@ export default function Home() {
                 <p className="font-mono text-xs uppercase tracking-wider text-celadon-deep">
                   {r.start} to {r.end}
                 </p>
-                <p>
-                  <span className="font-serif text-xl text-ink">{r.title}</span>
-                  <span className="text-ink-faint"> · {r.org}</span>
-                </p>
+                <div>
+                  <p>
+                    <span className="font-serif text-xl text-ink">{r.title}</span>
+                    <span className="text-ink-faint"> · {r.org}</span>
+                  </p>
+                  {r.webSummary && <p className="mt-1 max-w-3xl leading-relaxed text-ink-soft">{r.webSummary}</p>}
+                </div>
               </li>
             ))}
           </ul>

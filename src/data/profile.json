@@ -165,6 +165,7 @@
       "start": "Jun 2025",
       "end": "Present",
       "summary": "Rigorous experiments on production questions: testing retrieval components and new models under production-realistic conditions to inform engineering decisions on quality, cost and feasibility.",
+      "webSummary": "Building and evaluating AI solutions across LLMs, decision models and agentic workflows. My work focuses on reproducible experimentation, model benchmarking and translating research into practical applications.",
       "highlights": [
         {
           "text": "Led an AI-powered entity-resolution pipeline matching client company lists to an internal database with 94–97% agreement with human annotators, cutting manual matching from 6.5 days per 1,000 companies to minutes (5,000 entities in under 30 minutes, about $0.0005 per entity).",
@@ -243,6 +244,7 @@
       "start": "Jan 2022",
       "end": "Jun 2025",
       "summary": "Owned analytics, operational strategy and product improvements for AI/NLP data workflows, partnering with engineering, data science and operations.",
+      "webSummary": "Worked at the intersection of AI research, product and AI operations, developing data-driven solutions to improve product quality and operational efficiency. Led initiatives across model validation, vendor assessment and process optimisation.",
       "highlights": [
         {
           "text": "Taught myself dbt and Git, then enhanced the SQL/dbt data models behind AI product requirements, enabling model-training quality evaluation, feature testing and analysis of resolution times, bottlenecks and supplier performance.",
@@ -313,6 +315,7 @@
       "start": "Jan 2019",
       "end": "Dec 2021",
       "summary": "Product and customer analytics at a London startup.",
+      "webSummary": "Held a cross-functional role in a fast-paced startup, with responsibilities spanning marketing strategy and execution, business development and deal closure, product analytics and development.",
       "highlights": [
         {
           "text": "Built user-persona dashboards from SQL and Metabase customer analytics to inform product strategy.",
@@ -345,6 +348,7 @@
       "start": "Oct 2017",
       "end": "Dec 2018",
       "summary": "Business development and operations.",
+      "webSummary": "Set up the overseas division and led business strategy, market entry, operations and business development.",
       "highlights": [
         {
           "text": "Set up and managed an overseas operations team.",
