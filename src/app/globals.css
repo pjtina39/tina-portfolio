@@ -49,11 +49,28 @@ body {
   color: var(--color-ink);
 }
 
-/* Xuan paper (宣纸) for the case study cards: a warm sheet with faint clouding and long fibres. */
+/*
+ * Xuan paper (宣纸) for the case study cards: a cool white sheet with faint
+ * clouding and loose fibres. The sheet is drawn behind the card content so
+ * that its edge can be roughened like a hand-torn deckle (the #xuan-deckle
+ * filter lives in ProjectCards) without bending the text.
+ */
 .xuan {
-  background-color: #fbf8ee;
+  position: relative;
+  isolation: isolate;
+}
+.xuan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #f9f9f6;
   background-image: url("/textures/xuan.svg");
   background-size: 480px 480px;
+  filter: url(#xuan-deckle) drop-shadow(6px 6px 0 var(--color-navy));
+}
+.xuan[open]::before {
+  filter: url(#xuan-deckle) drop-shadow(6px 6px 0 var(--color-celadon));
 }
 
 @media (prefers-reduced-motion: reduce) {

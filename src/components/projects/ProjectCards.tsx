@@ -83,11 +83,18 @@ function VersionHistory({ project }: { project: PortfolioProject }) {
  */
 export function ProjectCards({ projects }: { projects: PortfolioProject[] }) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
+      {/* Roughens the edge of each card's paper sheet. Referenced from .xuan in globals.css. */}
+      <svg aria-hidden width="0" height="0" className="absolute">
+        <filter id="xuan-deckle" x="-3%" y="-3%" width="106%" height="106%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="6" result="rough" />
+          <feDisplacementMap in="SourceGraphic" in2="rough" scale="9" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
       {projects.map((p, i) => {
         const done = p.status === "complete";
         return (
-          <details key={p.slug} className="xuan group border border-ink shadow-[6px_6px_0_var(--color-navy)] open:shadow-[6px_6px_0_var(--color-celadon)]">
+          <details key={p.slug} className="xuan group">
             <summary className="block cursor-pointer list-none p-6 md:p-8 [&::-webkit-details-marker]:hidden">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <span className="font-mono text-xs text-celadon-deep">{String(i + 1).padStart(2, "0")}</span>
@@ -108,7 +115,7 @@ export function ProjectCards({ projects }: { projects: PortfolioProject[] }) {
               </p>
             </summary>
 
-            <div className="border-t border-ink px-6 pb-8 pt-2 md:px-8">
+            <div className="border-t border-rule px-6 pb-8 pt-2 md:px-8">
               <dl className="divide-y divide-rule">
                 {sections.map(([key, label]) => {
                   const text = p.caseStudy[key];

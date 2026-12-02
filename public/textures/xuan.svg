@@ -2,15 +2,15 @@
   <!-- Xuan paper: soft clouding, a fine tooth and short loose plant fibres, all very faint. -->
   <filter id="cloud" x="0" y="0" width="100%" height="100%">
     <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" seed="4" stitchTiles="stitch"/>
-    <feColorMatrix type="matrix" values="0 0 0 0 0.56  0 0 0 0 0.47  0 0 0 0 0.32  0 0 0 0.42 -0.15"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.51  0 0 0 0 0.49  0 0 0 0.36 -0.13"/>
   </filter>
   <filter id="tooth" x="0" y="0" width="100%" height="100%">
     <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="2" stitchTiles="stitch"/>
-    <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0 0.26  0 0 0 0.45 -0.19"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.4  0 0 0 0 0.41  0 0 0 0 0.39  0 0 0 0.4 -0.17"/>
   </filter>
   <rect width="480" height="480" filter="url(#cloud)"/>
   <rect width="480" height="480" filter="url(#tooth)"/>
-  <g fill="none" stroke="#a8946a" stroke-linecap="round">
+  <g fill="none" stroke="#9b9d92" stroke-linecap="round">
 <path d="M155.4,72.4 Q150.0,81.8 145.5,91.8" stroke-width="0.51" opacity="0.24"/>
 <path d="M243.6,18.0 Q251.9,27.3 248.0,39.2" stroke-width="0.54" opacity="0.45"/>
 <path d="M59.4,107.2 Q43.0,136.7 33.2,169.1" stroke-width="0.53" opacity="0.49"/>
