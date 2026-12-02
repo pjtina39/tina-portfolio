@@ -11,7 +11,7 @@ export function Nav() {
     <header className="sticky top-0 z-20 border-b border-ink bg-paper/90 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-3 font-serif text-xl text-ink">
-          <Seal size={28} />
+          <Seal size={34} />
           Tina Zeng
         </Link>
         <ul className="flex gap-2 text-sm font-medium text-ink">

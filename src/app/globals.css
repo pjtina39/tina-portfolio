@@ -14,7 +14,6 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-baskerville);
-  --font-uncial: var(--font-uncial-antiqua);
 }
 
 @theme {
