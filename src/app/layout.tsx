@@ -25,12 +25,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PlaceholderBanner />
         <Nav />
         <main className="flex-1">{children}</main>
-        <footer className="mx-auto w-full max-w-3xl px-6 pb-12">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-inkgray/50 pt-6 text-xs text-ink-faint">
-            <p className="flex items-center gap-2.5">
-              <Seal size={20} />© 2026 Tina Zeng
+        <footer className="bg-ink text-moon">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
+            <p className="flex items-center gap-3 font-serif text-base text-jasmine">
+              <Seal size={26} />
+              Tina Zeng
             </p>
-            <p>Built with Next.js and TypeScript · Deployed on Vercel</p>
+            <p className="text-xs text-moon/70">Built with Next.js and TypeScript · Deployed on Vercel</p>
           </div>
         </footer>
       </body>
