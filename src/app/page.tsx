@@ -1,146 +1,177 @@
-import Link from "next/link";
 import profileJson from "@/data/profile.json";
 import type { Profile } from "@/lib/types";
-import { HeroVisual } from "@/components/HeroVisual";
-import { Journey } from "@/components/Journey";
-import { Reveal } from "@/components/Reveal";
+import { ProjectCards } from "@/components/projects/ProjectCards";
+import { getProjects } from "@/lib/projects";
 
 const profile = profileJson as Profile;
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+/** One palette colour for the bar on each toolkit card: jade, pale yellow, deep blue, blue white, cherry red. */
+const toolkitColours = ["#5aa4ae", "#f0c239", "#1d405c", "#c0ebd7", "#8f1d22"];
+
+const container = "mx-auto w-full max-w-6xl px-6";
+
+/** Section opener: a numbered jade label, then the heading, on a dark rule. */
+function SectionHead({ no, label, children }: { no: string; label: string; children: React.ReactNode }) {
   return (
-    <Reveal>
-      <section className="grid gap-6 border-t border-[#e6e1d6] pt-12 md:grid-cols-[200px_1fr] md:gap-12">
-        <h2 className="font-serif text-3xl text-[#1b2a4a]">{title}</h2>
-        <div>{children}</div>
-      </section>
-    </Reveal>
+    <div className="border-t-2 border-ink pt-5">
+      <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em]">
+        <span className="bg-celadon px-2.5 py-1.5 font-mono text-ink">No. {no}</span>
+        <span className="text-celadon-deep">{label}</span>
+      </p>
+      <h2 className="mt-6 max-w-3xl font-serif text-4xl leading-[1.12] text-ink md:text-5xl">{children}</h2>
+    </div>
+  );
+}
+
+/** A labelled row inside About me: small heading on the left, content on the right. */
+function Block({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="grid gap-5 border-t border-inkgray/60 pt-8 md:grid-cols-[220px_1fr] md:gap-12">
+      <h3 className="font-serif text-2xl text-ink">
+        <span className="mr-3 inline-block h-2.5 w-2.5 bg-cherry align-middle" aria-hidden />
+        {title}
+      </h3>
+      <div>{children}</div>
+    </section>
   );
 }
 
 export default function Home() {
+  const linkedin = profile.links.find((l) => l.label === "LinkedIn");
+  const github = profile.links.find((l) => l.label === "GitHub");
+
   return (
-    <div className="space-y-28">
-      <section className="grid items-center gap-10 md:grid-cols-[1.25fr_1fr]">
-        <div className="hero-in">
-          <p className="text-xs uppercase tracking-[0.25em] text-[#8a5a24]">
-            {profile.headline.split("·")[0].trim()}
-            {profile.location && ` · ${profile.location.split(",")[0]}`}
+    <>
+      {/* ---------- Hero ---------- */}
+      <section className="bg-celadon text-ink">
+        <div className={`${container} py-20 md:py-28`}>
+          <p className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-ink">
+            <span className="h-2.5 w-2.5 bg-cherry" aria-hidden />
+            {profile.headline} · {profile.location.split(",")[0]}
           </p>
-          <h1 className="mt-6 font-serif text-6xl leading-[1.02] tracking-tight text-[#1b2a4a] md:text-7xl">
-            From operations
-            <br />
-            to <em className="text-[#8a5a24]">production AI</em>.
+          <h1 className="mt-8 max-w-4xl font-serif text-5xl leading-[1.1] tracking-tight text-ink md:text-7xl">
+            Building AI that delivers real-world impact.
           </h1>
-          <p className="mt-8 max-w-lg font-serif text-xl leading-relaxed text-slate-600">{profile.intro ?? profile.summary}</p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
-            <Link href="/projects" className="rounded-full bg-[#1b2a4a] px-6 py-3 font-medium text-[#f8f6f1] transition hover:-translate-y-0.5 hover:bg-[#2a3d66]">
-              See my projects
-            </Link>
+          <p className="mt-9 max-w-2xl text-lg leading-relaxed text-ink">{profile.intro}</p>
+          <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 text-sm">
+            <a href="#projects" className="bg-pop px-7 py-3.5 font-semibold text-ink shadow-[5px_5px_0_var(--color-navy)] transition hover:-translate-y-0.5 hover:bg-jasmine">
+              Explore Projects ↘
+            </a>
+            <a href="#about" className="border border-ink bg-jasmine px-7 py-3.5 font-semibold text-ink shadow-[5px_5px_0_var(--color-navy)] transition hover:-translate-y-0.5 hover:bg-pop">
+              About Me ↘
+            </a>
           </div>
-          <div className="mt-6 flex gap-5 text-sm">
-            {profile.links.map((l) => (
-              <a key={l.url} href={l.url} className="text-slate-500 hover:text-[#1b2a4a]">
-                {l.label} ↗
-              </a>
-            ))}
-          </div>
-        </div>
-        <div className="hero-in">
-          <HeroVisual />
         </div>
       </section>
 
-      {profile.metrics && (
-        <section className="relative left-1/2 w-screen -translate-x-1/2 bg-[#1b2a4a] text-[#f8f6f1]">
-          <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-y-12 px-6 py-16 md:grid-cols-4">
-            {profile.metrics.map((m, i) => (
-              <Reveal key={m.label} className={i > 0 ? "md:border-l md:border-white/15 md:pl-8" : ""}>
-                <dt className="font-serif text-5xl leading-none tracking-tight">
-                  {m.value}
-                  {m.to && (
-                    <span className="block text-2xl italic text-[#d9b98a]">→ {m.to}</span>
-                  )}
-                </dt>
-                <dd className="mt-4 max-w-[14rem] text-sm leading-snug text-slate-300">{m.label}</dd>
-              </Reveal>
-            ))}
-          </dl>
-        </section>
-      )}
+      {/* ---------- About me ---------- */}
+      <section id="about" className={`${container} scroll-mt-16 space-y-16 py-24`}>
+        <div>
+          <SectionHead no="01" label="About me">
+            Technical depth. Commercial perspective.
+          </SectionHead>
+          <p className="mt-8 max-w-3xl border-l-4 border-celadon pl-6 text-xl leading-relaxed text-ink-soft">{profile.summary}</p>
+        </div>
 
-      {profile.journey && (
-        <Reveal>
-          <section>
-            <p className="text-xs uppercase tracking-[0.25em] text-[#8a5a24]">The journey</p>
-            <h2 className="mt-3 font-serif text-4xl text-[#1b2a4a]">
-              Operator, analyst, <em className="text-[#8a5a24]">engineer</em>.
-            </h2>
-            <div className="mt-12">
-              <Journey steps={profile.journey} />
-            </div>
-          </section>
-        </Reveal>
-      )}
-
-      {profile.featured && (
-        <Section title="Selected work">
-          <div className="grid gap-5 md:grid-cols-2">
-            {profile.featured.map((w) => {
-              const card = (
-                <article className="h-full rounded-2xl border border-[#e6e1d6] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_-12px_rgba(27,42,74,0.25)]">
-                  <h3 className="font-serif text-2xl text-[#1b2a4a]">{w.title}</h3>
-                  <p className="mt-3 leading-relaxed text-slate-600">{w.blurb}</p>
-                  <p className="mt-5 text-[11px] uppercase tracking-[0.15em] text-[#8a5a24]">{w.tags.join(" · ")}</p>
-                </article>
-              );
-              return w.url ? (
-                <Link key={w.title} href={w.url}>
-                  {card}
-                </Link>
-              ) : (
-                <div key={w.title}>{card}</div>
-              );
-            })}
-          </div>
-          <Link href="/projects" className="mt-8 inline-block border-b-2 border-[#8a5a24] pb-1 text-sm text-[#1b2a4a] hover:text-[#8a5a24]">
-            All projects →
-          </Link>
-        </Section>
-      )}
-
-      <Section title="Experience">
-        <ul className="divide-y divide-[#e6e1d6]">
-          {profile.roles.map((r) => (
-            <li key={r.id} className="grid gap-1 py-4 first:pt-0 md:grid-cols-[1fr_auto] md:items-baseline">
-              <p>
-                <span className="font-serif text-xl text-[#1b2a4a]">{r.title}</span>
-                <span className="text-slate-500"> · {r.org}</span>
-              </p>
-              <p className="text-sm text-slate-500">
-                {r.start} — {r.end}
-              </p>
-            </li>
-          ))}
-        </ul>
-        {profile.education && (
-          <p className="mt-6 text-sm text-slate-500">
-            {profile.education.map((e) => `${e.degree}, ${e.school}`).join(" · ")}
-          </p>
-        )}
-      </Section>
-
-      {profile.toolkit && (
-        <Section title="Toolkit">
-          <ul className="flex flex-wrap gap-2">
-            {profile.toolkit.map((t) => (
-              <li key={t} className="rounded-full border border-[#d6cfc0] px-4 py-1.5 text-sm text-slate-700">
-                {t}
+        <Block title="Experience">
+          <ul>
+            {profile.roles.map((r) => (
+              <li key={r.id} className="grid gap-1 border-b border-rule py-4 first:pt-0 md:grid-cols-[170px_1fr] md:items-baseline md:gap-6">
+                <p className="font-mono text-xs uppercase tracking-wider text-celadon-deep">
+                  {r.start} to {r.end}
+                </p>
+                <p>
+                  <span className="font-serif text-xl text-ink">{r.title}</span>
+                  <span className="text-ink-faint"> · {r.org}</span>
+                </p>
               </li>
             ))}
           </ul>
-        </Section>
+        </Block>
+
+        {profile.education && (
+          <Block title="Education">
+            <ul>
+              {profile.education.map((e) => (
+                <li key={e.school} className="grid gap-1 border-b border-rule py-4 first:pt-0 md:grid-cols-[170px_1fr] md:items-baseline md:gap-6">
+                  <p className="font-mono text-xs uppercase tracking-wider text-celadon-deep">{e.years.replace("–", " to ")}</p>
+                  <p>
+                    <span className="font-serif text-xl text-ink">{e.degree}</span>
+                    <span className="text-ink-faint"> · {e.school}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Block>
+        )}
+      </section>
+
+      {/* ---------- Projects and case studies: the main section ---------- */}
+      <section id="projects" className="scroll-mt-16 bg-moon">
+        <div className={`${container} py-24`}>
+          <SectionHead no="02" label="Projects & case studies">
+            Selected work
+          </SectionHead>
+          <p className="mt-5 max-w-2xl text-ink-soft">Open a card to read its case study.</p>
+          <div className="mt-12">
+            <ProjectCards projects={getProjects()} />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Technical toolkit ---------- */}
+      {profile.toolkit && (
+        <section id="toolkit" className={`${container} scroll-mt-16 py-24`}>
+          <SectionHead no="03" label="Technical toolkit">
+            Toolkit
+          </SectionHead>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {profile.toolkit.map((g, i) => (
+              <div key={g.group} className="border border-ink bg-jasmine">
+                <div aria-hidden className="h-2 border-b border-ink" style={{ background: toolkitColours[i % toolkitColours.length] }} />
+                <div className="p-5">
+                <h3 className="font-serif text-lg leading-snug text-ink">{g.group}</h3>
+                <ul className="mt-4 space-y-2 text-[15px] leading-snug text-ink-soft">
+                  {g.items.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
-    </div>
+
+      {/* ---------- Contact ---------- */}
+      <section id="contact" className="scroll-mt-16 bg-navy text-jasmine">
+        <div className={`${container} py-20`}>
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em]">
+            <span className="bg-celadon px-2.5 py-1.5 font-mono text-ink">No. 04</span>
+            <span className="text-moon">Contact</span>
+          </p>
+          <h2 className="mt-6 font-serif text-4xl leading-[1.12] text-jasmine md:text-5xl">Get in touch</h2>
+          <ul className="mt-10 flex flex-wrap gap-x-10 gap-y-4 text-lg font-medium">
+            {[linkedin, github].map(
+              (l) =>
+                l && (
+                  <li key={l.url}>
+                    <a href={l.url} className="border-b-2 border-pop pb-1 text-jasmine hover:text-pop">
+                      {l.label} ↗
+                    </a>
+                  </li>
+                ),
+            )}
+            {profile.email && (
+              <li>
+                <a href={`mailto:${profile.email}`} className="border-b-2 border-pop pb-1 text-jasmine hover:text-pop">
+                  Email ↗
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,10 +1,14 @@
-# Tina's portfolio
+# Applied AI and data science portfolio
 
-A personal portfolio: experience, plus a gallery of projects with case studies and
-version histories.
+A one-page portfolio. Projects and case studies are the main section.
 
-- **Portfolio** (`/`): experience, projects and skills, rendered from `src/data/profile.json`.
-- **Projects** (`/projects`): gallery of personal projects, each with a case study and version history, from `src/data/projects/`.
+Everything is on one page (`/`), with a sticky navigation that scrolls to each section and highlights the one in view:
+
+- **Hero**: label, headline, short description and buttons to Projects and About me.
+- **About me** (`/#about`): a short summary, experience and education, from `src/data/profile.json`.
+- **Projects and case studies** (`/#projects`): one card per project from `src/data/projects/`. Clicking a card opens its case study in place.
+- **Technical toolkit** (`/#toolkit`): skills in five groups, from `toolkit` in `profile.json`.
+- **Contact** (`/#contact`): LinkedIn and GitHub, plus email when `email` is set in `profile.json`.
 
 ## Architecture in one paragraph
 
@@ -30,19 +34,17 @@ history belong in `/private/` (git-ignored) or, later, a private database.
 
 ## Add a project
 
-The gallery (`/projects`) and every project page (`/projects/<slug>`) are built from
-one file per project in `src/data/projects/`. No page code changes per project.
+Each card and its case study are built from one file per project in `src/data/projects/`.
+No page code changes per project.
 
-1. Copy `src/data/projects/find-my-next-job.ts` to `src/data/projects/<new-slug>.ts` and fill it in.
-   Leave out `caseStudy` to show the "coming soon" placeholder; set `published: false` for a draft.
-2. Import it in `src/lib/projects.ts` and add it to the `all` list.
+1. Copy a file in `src/data/projects/` to `src/data/projects/<new-slug>.ts` and fill it in.
+   `caseStudy` has five parts: problem, approach, contribution, evaluation (optional) and outcomes.
+   Set `status` to `complete` or `in-progress`, and `published: false` to hide the project.
+2. Import it in `src/lib/projects.ts` and add it to the `all` list, in display order.
 3. Open a pull request. CI type-checks the file against `PortfolioProject` (`src/lib/types.ts`),
    Vercel gives a preview link, and merging publishes it.
 
-Only public, approved content goes in these files: no employer names or private data.
-
-At least one project must be published: with Cache Components on, `next build` fails if
-`generateStaticParams` in `src/app/projects/[slug]/page.tsx` returns an empty list.
+Only public, approved content goes in these files: no client names, internal tool names or private data.
 
 ## Deploy
 
