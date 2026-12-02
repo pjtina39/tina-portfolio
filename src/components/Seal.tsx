@@ -14,16 +14,16 @@ export function Seal({ size = 34, className = "" }: { size?: number; className?:
       <defs>
         <filter id="seal-block" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="warp" />
-          <feDisplacementMap in="SourceGraphic" in2="warp" scale="4" result="rough" />
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.2" result="rough" />
           <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="11" result="grain" />
-          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 16 -10.7" result="specks" />
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 16 -11.5" result="specks" />
           <feComposite in="rough" in2="specks" operator="out" />
         </filter>
         <filter id="seal-cut" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="4" result="warp" />
-          <feDisplacementMap in="SourceGraphic" in2="warp" scale="3" result="rough" />
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.6" result="rough" />
           <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="23" result="wear" />
-          <feColorMatrix in="wear" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -8.9" result="gaps" />
+          <feColorMatrix in="wear" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -9.5" result="gaps" />
           <feComposite in="rough" in2="gaps" operator="out" />
         </filter>
       </defs>
