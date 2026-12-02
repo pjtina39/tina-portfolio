@@ -3,30 +3,14 @@
 // inner strokes of its two boxes are replaced by a T and a Z, so the seal
 // reads as the family name and the initials at once.
 //
-// The outline is a perfect square with a straight inner border. Inside it,
-// two filters give the look of a stamp: "seal-block" leaves specks where the
-// ink missed the paper, and "seal-cut" lets white break into the carved lines.
-// A plain white frame drawn on top keeps the outer edge crisp. Both seals on
-// the page share the same filter ids on purpose.
+// The outline is a perfect square with a straight inner border, drawn clean
+// with no stamp texture.
 
 export function Seal({ size = 34, className = "" }: { size?: number; className?: string }) {
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} className={className} aria-hidden>
-      <defs>
-        <filter id="seal-block" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="11" result="grain" />
-          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 16 -12.3" result="specks" />
-          <feComposite in="SourceGraphic" in2="specks" operator="out" />
-        </filter>
-        <filter id="seal-cut" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="23" result="wear" />
-          <feColorMatrix in="wear" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -10.15" result="gaps" />
-          <feComposite in="SourceGraphic" in2="gaps" operator="out" />
-        </filter>
-      </defs>
-      <rect x="2" y="2" width="96" height="96" fill="#ffffff" filter="url(#seal-block)" />
-      <rect x="3.5" y="3.5" width="93" height="93" fill="none" stroke="#ffffff" strokeWidth="3" />
-      <g fill="none" stroke="#151d29" strokeLinecap="round" strokeLinejoin="round" filter="url(#seal-cut)">
+      <rect x="2" y="2" width="96" height="96" fill="#ffffff" />
+      <g fill="none" stroke="#151d29" strokeLinecap="round" strokeLinejoin="round">
         <rect x="9" y="9" width="82" height="82" strokeWidth="2" />
         <g strokeWidth="4.6">
           {/* the two top strokes */}
