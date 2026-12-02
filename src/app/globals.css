@@ -1,13 +1,17 @@
 @import "tailwindcss";
 
 /*
- * Palette: navy and jasmine yellow on near-white paper, with celadon green.
- *   ink     navy: headings, the numbers band, the main button
- *   seal    accent used for text (navy, so it stays readable on paper)
- *   pop     jasmine yellow, for fills, edges and the dark band
- *   celadon the Song glaze green, the quiet second colour
- * Yellow is too pale to read as text on paper, so emphasis (.emph) is navy
- * text on a yellow marker stroke. The TZ seal in the header stays vermilion.
+ * Palette: a Song dynasty set of five, with one British dark colour.
+ *   Song:    heaven-water jade #5AA4AE, moon white #D6ECF0, ink gray #758A99,
+ *            pale yellow #F0C239, blue white #C0EBD7
+ *   British: Oxford blue #002147 (default) or racing green (data-theme="green")
+ * How they are used:
+ *   ink      the British dark: headings, the numbers band, the main button
+ *   celadon  jade, with moon white as its wash and a deeper jade for small text
+ *   pop      pale yellow, for fills, edges and the dark band
+ *   ink-soft / ink-faint / rule   the ink gray family (darkened where it is text)
+ * Pale yellow is too light to read as text on the page, so emphasis (.emph) is
+ * dark text on a yellow marker stroke. The TZ seal in the header stays vermilion.
  */
 @theme inline {
   --font-sans: var(--font-geist-sans);
@@ -17,20 +21,29 @@
 }
 
 @theme {
-  --color-paper: #f8f5ee;
+  --color-paper: #f3f9fa;
   --color-jasmine: #ffffff;
-  --color-ink: #12213f;
-  --color-ink-hover: #1d3260;
-  --color-ink-soft: #3a4560;
-  --color-ink-faint: #5c6579;
-  --color-celadon: #9dbcae;
-  --color-celadon-wash: #dde8e0;
-  --color-celadon-deep: #2c6454;
-  --color-seal: #12213f;
-  --color-pop: #f4c430;
-  --color-band-accent: #f4c430;
-  --color-band-text: #d5dbe6;
-  --color-rule: #dbd6c9;
+  --color-ink: #002147;
+  --color-ink-hover: #0b356b;
+  --color-ink-soft: #33475c;
+  --color-ink-faint: #566b7a;
+  --color-celadon: #5aa4ae;
+  --color-celadon-wash: #d6ecf0;
+  --color-celadon-deep: #2a6c76;
+  --color-seal: #002147;
+  --color-pop: #f0c239;
+  --color-band-accent: #f0c239;
+  --color-band-text: #d6ecf0;
+  --color-rule: #c5d6dc;
+}
+
+/* British racing green in place of Oxford blue. */
+html[data-theme="green"] {
+  --color-ink: #0b3327;
+  --color-ink-hover: #14493a;
+  --color-ink-soft: #2f4a44;
+  --color-ink-faint: #566f6b;
+  --color-seal: #0b3327;
 }
 
 .emph {
@@ -43,11 +56,11 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Paper: clean, with one soft celadon wash in the top corner. */
+/* Paper: moon white, with one soft blue-white wash in the top corner. */
 body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   background-color: var(--color-paper);
-  background-image: radial-gradient(ellipse 70% 45% at 90% -10%, rgb(157 188 174 / 0.22), transparent 70%);
+  background-image: radial-gradient(ellipse 70% 45% at 90% -10%, rgb(192 235 215 / 0.5), transparent 70%);
   background-attachment: fixed;
 }
 
@@ -67,7 +80,7 @@ a, button { cursor: pointer; }
   color: var(--color-ink);
 }
 
-/* Illuminated initial: an uncial capital in white on navy, ruled and edged in the accent colour. */
+/* Illuminated initial: an uncial capital in white on the dark colour, ruled and edged in the accent colour. */
 .illuminated::first-letter {
   float: left;
   font-family: var(--font-uncial-antiqua), serif;
@@ -85,8 +98,8 @@ a, button { cursor: pointer; }
 .waves {
   background-color: var(--color-ink);
   background-image:
-    radial-gradient(circle at 50% 100%, transparent 13px, rgb(157 188 174 / 0.13) 13px 14px, transparent 14px 19px, rgb(157 188 174 / 0.10) 19px 20px, transparent 20px),
-    radial-gradient(circle at 50% 100%, transparent 13px, rgb(157 188 174 / 0.13) 13px 14px, transparent 14px 19px, rgb(157 188 174 / 0.10) 19px 20px, transparent 20px);
+    radial-gradient(circle at 50% 100%, transparent 13px, rgb(214 236 240 / 0.14) 13px 14px, transparent 14px 19px, rgb(214 236 240 / 0.1) 19px 20px, transparent 20px),
+    radial-gradient(circle at 50% 100%, transparent 13px, rgb(214 236 240 / 0.14) 13px 14px, transparent 14px 19px, rgb(214 236 240 / 0.1) 19px 20px, transparent 20px);
   background-size: 48px 24px;
   background-position: 0 0, 24px 12px;
 }
