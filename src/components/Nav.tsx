@@ -12,7 +12,7 @@ const links = [
 
 /**
  * Sticky top navigation. The links scroll to sections of the one page, and
- * the link for the section in view is highlighted. Clicking the name goes
+ * the link for the section in view is highlighted. Clicking the seal goes
  * back to the top.
  */
 export function Nav() {
@@ -48,9 +48,8 @@ export function Nav() {
     <header ref={watch} className="sticky top-0 z-20 border-b border-ink bg-ink">
       <nav aria-label="Sections" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
         {/* "#top" scrolls to the top of the page without needing a target element. */}
-        <a href="#top" className="flex shrink-0 items-center gap-3 font-serif text-xl text-jasmine">
+        <a href="#top" aria-label="Tina Zeng, back to top" className="block shrink-0">
           <Seal size={38} />
-          <span className="hidden sm:inline">Tina Zeng</span>
         </a>
         <ul className="flex gap-0.5 text-sm font-medium text-jasmine sm:gap-1">
           {links.map((l) => (

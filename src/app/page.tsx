@@ -49,10 +49,11 @@ export default function Home() {
             <span className="h-2.5 w-2.5 bg-cherry" aria-hidden />
             {profile.headline} · {profile.location.split(",")[0]}
           </p>
-          <h1 className="mt-8 max-w-4xl font-serif text-5xl leading-[1.1] tracking-tight text-ink md:text-7xl">
+          <h1 className="mt-6 whitespace-nowrap font-serif text-6xl leading-none tracking-tight text-ink sm:text-8xl md:text-9xl">Tina Zeng</h1>
+          <p className="mt-8 max-w-3xl text-balance font-serif text-3xl leading-[1.15] text-ink md:text-5xl">
             Building AI that delivers real-world impact.
-          </h1>
-          <p className="mt-9 max-w-2xl text-lg leading-relaxed text-ink">{profile.intro}</p>
+          </p>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink">{profile.intro}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 text-sm">
             <a href="#projects" className="bg-pop px-7 py-3.5 font-semibold text-ink shadow-[5px_5px_0_var(--color-navy)] transition hover:-translate-y-0.5 hover:bg-jasmine">
               Explore Projects ↘

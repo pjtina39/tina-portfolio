@@ -4,7 +4,7 @@ A one-page portfolio. Projects and case studies are the main section.
 
 Everything is on one page (`/`), with a sticky navigation that scrolls to each section and highlights the one in view:
 
-- **Hero**: label, headline, short description and buttons to Projects and About me.
+- **Hero**: label, the name in large type, headline, short description and buttons to Projects and About me.
 - **About me** (`/#about`): a short summary, experience and education, from `src/data/profile.json`.
 - **Projects and case studies** (`/#projects`): one card per project from `src/data/projects/`. Clicking a card opens its case study in place.
 - **Technical toolkit** (`/#toolkit`): skills in five groups, from `toolkit` in `profile.json`.
