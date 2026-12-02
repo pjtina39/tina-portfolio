@@ -6,7 +6,7 @@ type Step = { year: string; title: string; text: string };
 
 /**
  * Clickable timeline drawn as a sea route: a dashed celadon line with diamond
- * waypoints. The active waypoint turns seal red. Defaults to the current role.
+ * waypoints. The active waypoint takes the accent colour. Defaults to the current role.
  */
 export function Journey({ steps }: { steps: Step[] }) {
   const [active, setActive] = useState(Math.max(0, steps.length - 2));
@@ -27,7 +27,7 @@ export function Journey({ steps }: { steps: Step[] }) {
                 <span
                   className={`h-3 w-3 rotate-45 border transition-all duration-300 ${
                     i === active
-                      ? "scale-150 border-seal bg-seal"
+                      ? "scale-150 border-pop bg-pop"
                       : i < active
                         ? "border-celadon-deep bg-celadon-wash"
                         : "border-rule bg-paper group-hover:border-celadon-deep"
@@ -41,7 +41,7 @@ export function Journey({ steps }: { steps: Step[] }) {
         </ol>
       </div>
       <div key={active} className="relative mt-10 border border-rule bg-jasmine px-8 py-7 [animation:fade-up_.5s_ease_both]">
-        <span aria-hidden className="pointer-events-none absolute inset-[5px] border border-gold/40" />
+        <span aria-hidden className="pointer-events-none absolute inset-[5px] border border-pop/40" />
         <p className="text-xs uppercase tracking-[0.2em] text-celadon-deep">
           {s.year}
         </p>

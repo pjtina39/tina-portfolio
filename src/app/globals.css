@@ -1,33 +1,71 @@
 @import "tailwindcss";
 
 /*
- * Palette: China and Britain, blended.
- * Song dynasty: rice paper, celadon glaze, open space, a vermilion seal.
- * Britain: navy, red and white, with heraldic gold.
- * The red is shared: seal vermilion and the red of the English rose.
- * Navy on near-white paper carries the contrast; cards are jasmine white.
+ * Palette: China and Britain, blended. Four colour styles share one set of
+ * tokens; `data-theme` on <html> picks one (navy and red is the default).
+ *   ink     dark colour: headings, the numbers band, the main button
+ *   seal    accent that is readable as text on paper
+ *   pop     bright accent for fills, edges and the dark band
+ *   celadon the Song glaze green, kept as the quiet second colour
+ * The TZ seal in the header stays vermilion in every style.
  */
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-garamond);
   --font-uncial: var(--font-uncial-antiqua);
+}
 
+@theme {
   --color-paper: #f8f5ee;
-  --color-paper-deep: #ece7da;
   --color-jasmine: #ffffff;
   --color-ink: #12213f;
+  --color-ink-hover: #1d3260;
   --color-ink-soft: #3a4560;
   --color-ink-faint: #5c6579;
   --color-celadon: #9dbcae;
   --color-celadon-wash: #dde8e0;
   --color-celadon-deep: #2c6454;
-  --color-gold: #b08a3c;
-  --color-gold-light: #dcc58f;
   --color-seal: #c22a2e;
-  --color-tea: #6f5233;
+  --color-pop: #c22a2e;
+  --color-band-accent: #f0b9b3;
+  --color-band-text: #d5dbe6;
   --color-rule: #dbd6c9;
 }
+
+/* Rolex green and white, with gold. */
+html[data-theme="green"] {
+  --color-paper: #fbfaf6;
+  --color-ink: #0b4a35;
+  --color-ink-hover: #0f6045;
+  --color-ink-soft: #2f4a40;
+  --color-ink-faint: #56695f;
+  --color-celadon-deep: #0b6b4b;
+  --color-seal: #86621a;
+  --color-pop: #c9a14a;
+  --color-band-accent: #e6cc86;
+  --color-band-text: #d6e4dc;
+  --color-rule: #d9dccf;
+}
+
+/* Navy with emerald green. */
+html[data-theme="navy-green"] {
+  --color-celadon-deep: #0b7a53;
+  --color-seal: #0b7a53;
+  --color-pop: #17a673;
+  --color-band-accent: #7fe3bb;
+}
+
+/* Navy with jasmine yellow. Yellow is too pale to read as text on paper, so
+   emphasis is navy text on a yellow marker stroke. */
+html[data-theme="yellow"] {
+  --color-seal: #12213f;
+  --color-pop: #f4c430;
+  --color-band-accent: #f4c430;
+  --emph-bg: linear-gradient(transparent 62%, #f4c430 62% 92%, transparent 92%);
+}
+
+.emph { color: var(--color-seal); background: var(--emph-bg, none); }
 
 html {
   background: var(--color-paper);
@@ -43,14 +81,16 @@ body {
 }
 
 /*
- * Jasmine cursor: the only jasmine on the site. Four drawings live in
- * public/cursors; `data-cursor` on <html> picks one (a is the default).
+ * Jasmine cursor: the only jasmine on the site. Six drawings live in
+ * public/cursors; `data-cursor` on <html> picks one (tea is the default).
  * Links and buttons keep the normal hand.
  */
-html { cursor: url("/cursors/jasmine-a.png") 16 16, auto; cursor: image-set(url("/cursors/jasmine-a.png") 1x, url("/cursors/jasmine-a@2x.png") 2x) 16 16, auto; }
-html[data-cursor="b"] { cursor: url("/cursors/jasmine-b.png") 16 16, auto; cursor: image-set(url("/cursors/jasmine-b.png") 1x, url("/cursors/jasmine-b@2x.png") 2x) 16 16, auto; }
-html[data-cursor="c"] { cursor: url("/cursors/jasmine-c.png") 16 16, auto; cursor: image-set(url("/cursors/jasmine-c.png") 1x, url("/cursors/jasmine-c@2x.png") 2x) 16 16, auto; }
-html[data-cursor="d"] { cursor: url("/cursors/jasmine-d.png") 10 10, auto; cursor: image-set(url("/cursors/jasmine-d.png") 1x, url("/cursors/jasmine-d@2x.png") 2x) 10 10, auto; }
+html { cursor: url("/cursors/jasmine-tea.png") 20 20, auto; cursor: image-set(url("/cursors/jasmine-tea.png") 1x, url("/cursors/jasmine-tea@2x.png") 2x) 20 20, auto; }
+html[data-cursor="tea-leaf"] { cursor: url("/cursors/jasmine-tea-leaf.png") 21 16, auto; cursor: image-set(url("/cursors/jasmine-tea-leaf.png") 1x, url("/cursors/jasmine-tea-leaf@2x.png") 2x) 21 16, auto; }
+html[data-cursor="stem"] { cursor: url("/cursors/jasmine-stem.png") 15 15, auto; cursor: image-set(url("/cursors/jasmine-stem.png") 1x, url("/cursors/jasmine-stem@2x.png") 2x) 15 15, auto; }
+html[data-cursor="sprig"] { cursor: url("/cursors/jasmine-sprig.png") 15 15, auto; cursor: image-set(url("/cursors/jasmine-sprig.png") 1x, url("/cursors/jasmine-sprig@2x.png") 2x) 15 15, auto; }
+html[data-cursor="ink"] { cursor: url("/cursors/jasmine-ink.png") 14 14, auto; cursor: image-set(url("/cursors/jasmine-ink.png") 1x, url("/cursors/jasmine-ink@2x.png") 2x) 14 14, auto; }
+html[data-cursor="ink-colour"] { cursor: url("/cursors/jasmine-ink-colour.png") 14 14, auto; cursor: image-set(url("/cursors/jasmine-ink-colour.png") 1x, url("/cursors/jasmine-ink-colour@2x.png") 2x) 14 14, auto; }
 html[data-cursor="none"] { cursor: auto; }
 a, button { cursor: pointer; }
 
@@ -59,7 +99,7 @@ a, button { cursor: pointer; }
   color: var(--color-ink);
 }
 
-/* Illuminated initial: an uncial capital in white on navy, ruled in gold and red. */
+/* Illuminated initial: an uncial capital in white on navy, ruled and edged in the accent colour. */
 .illuminated::first-letter {
   float: left;
   font-family: var(--font-uncial-antiqua), serif;
@@ -70,7 +110,7 @@ a, button { cursor: pointer; }
   color: var(--color-jasmine);
   background: var(--color-ink);
   border: 1px solid var(--color-ink);
-  box-shadow: inset 0 0 0 3px var(--color-ink), inset 0 0 0 4px var(--color-gold), 4px 4px 0 var(--color-seal);
+  box-shadow: inset 0 0 0 3px var(--color-ink), inset 0 0 0 4px var(--color-pop), 4px 4px 0 var(--color-pop);
 }
 
 /* Song wave pattern: rows of overlapping arcs, drawn in CSS. */
@@ -83,9 +123,9 @@ a, button { cursor: pointer; }
   background-position: 0 0, 24px 12px;
 }
 
-/* Manuscript ruling: a double rule, gold over celadon. */
+/* Manuscript ruling: a double rule, ink over celadon. */
 .double-rule {
-  border-top: 1px solid var(--color-gold);
+  border-top: 1px solid var(--color-ink);
   background: linear-gradient(var(--color-celadon), var(--color-celadon)) left 3px top / 100% 1px no-repeat;
 }
 

@@ -37,14 +37,14 @@ export default function Home() {
           <h1 className="mt-6 font-serif text-6xl leading-[1.02] tracking-tight text-ink md:text-7xl">
             From operations
             <br />
-            to <em className="text-seal">production AI</em>.
+            to <em className="emph">production AI</em>.
           </h1>
           <p className="mt-8 max-w-lg font-serif text-xl leading-relaxed text-ink-soft">{profile.intro ?? profile.summary}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-            <a href="#projects" className="border border-ink bg-ink px-6 py-3 font-medium text-paper shadow-[4px_4px_0_var(--color-seal)] transition hover:-translate-y-0.5 hover:bg-[#1d3260]">
+            <a href="#projects" className="border border-ink bg-ink px-6 py-3 font-medium text-paper shadow-[4px_4px_0_var(--color-pop)] transition hover:-translate-y-0.5 hover:bg-ink-hover">
               See my projects
             </a>
-            <a href="#about" className="border-b-2 border-seal pb-1 text-ink hover:text-seal">
+            <a href="#about" className="border-b-2 border-pop pb-1 text-ink hover:text-seal">
               About me
             </a>
           </div>
@@ -60,21 +60,21 @@ export default function Home() {
 
       {profile.metrics && (
         <section className="waves relative left-1/2 w-screen -translate-x-1/2 text-paper">
-          <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gold" />
+          <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-pop" />
           <div aria-hidden className="absolute inset-x-0 top-[5px] h-px bg-celadon/60" />
           <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-y-12 px-6 py-16 md:grid-cols-4">
             {profile.metrics.map((m, i) => (
               <Reveal key={m.label} className={i > 0 ? "md:border-l md:border-celadon/25 md:pl-8" : ""}>
                 <dt className="font-serif text-5xl leading-none tracking-tight text-white">
                   {m.value}
-                  {m.to && <span className="block text-2xl italic text-gold-light">→ {m.to}</span>}
+                  {m.to && <span className="block text-2xl italic text-band-accent">→ {m.to}</span>}
                 </dt>
-                <dd className="mt-4 max-w-[14rem] text-sm leading-snug text-[#d5dbe6]">{m.label}</dd>
+                <dd className="mt-4 max-w-[14rem] text-sm leading-snug text-band-text">{m.label}</dd>
               </Reveal>
             ))}
           </dl>
           <div aria-hidden className="absolute inset-x-0 bottom-[5px] h-px bg-celadon/60" />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-gold" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-pop" />
         </section>
       )}
 
@@ -95,7 +95,7 @@ export default function Home() {
             <section>
               <Eyebrow>The journey</Eyebrow>
               <h2 className="mt-3 font-serif text-4xl text-ink">
-                Operator, analyst, <em className="text-seal">engineer</em>.
+                Operator, analyst, <em className="emph">engineer</em>.
               </h2>
               <div className="mt-12">
                 <Journey steps={profile.journey} />

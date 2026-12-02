@@ -54,7 +54,7 @@ export function CaseStudy({ project }: { project: PortfolioProject }) {
           <ol className="mt-8 space-y-12 border-l border-celadon pl-8">
             {project.versions.map((v) => (
               <li key={v.version} className="relative">
-                <span className="absolute -left-[38px] top-2 h-3 w-3 rotate-45 bg-seal" />
+                <span className="absolute -left-[38px] top-2 h-3 w-3 rotate-45 bg-pop" />
                 <p className="text-sm text-ink-faint">
                   <span className="font-medium text-celadon-deep">{v.version}</span> · {v.date}
                 </p>

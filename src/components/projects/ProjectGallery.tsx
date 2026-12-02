@@ -25,7 +25,7 @@ export function ProjectGallery({ projects }: { projects: PortfolioProject[] }) {
           // The card is one button; the GitHub link sits above it with z-10 so
           // it stays a separate link instead of a link inside a button.
           <article key={p.slug} className="group relative flex h-full flex-col border border-rule bg-jasmine p-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_-16px_rgba(31,36,38,0.35)]">
-            <span aria-hidden className="absolute left-0 top-0 h-full w-[3px] bg-celadon transition-colors group-hover:bg-seal" />
+            <span aria-hidden className="absolute left-0 top-0 h-full w-[3px] bg-celadon transition-colors group-hover:bg-pop" />
             <span className="self-start bg-celadon-wash px-3 py-1 text-[11px] uppercase tracking-[0.15em] text-celadon-deep">{statusLabel[p.status]}</span>
             <h3 className="mt-4 font-serif text-2xl text-ink">
               <button type="button" onClick={() => setOpenSlug(p.slug)} className="text-left after:absolute after:inset-0">
@@ -56,7 +56,7 @@ export function ProjectGallery({ projects }: { projects: PortfolioProject[] }) {
           aria-label={`${open.title} case study`}
           className="m-auto max-h-[92vh] w-[min(64rem,calc(100vw-2rem))] overflow-y-auto border border-rule bg-paper p-0 text-ink shadow-[0_30px_80px_-30px_rgba(31,36,38,0.6)] backdrop:bg-ink/45 backdrop:backdrop-blur-[2px]"
         >
-          <div className="h-[3px] bg-gold" />
+          <div className="h-[3px] bg-pop" />
           <div className="relative px-6 py-10 md:px-12">
             <form method="dialog" className="absolute right-4 top-4">
               <button className="border border-rule bg-jasmine px-3 py-1.5 text-sm text-ink-soft hover:border-seal hover:text-seal">Close ✕</button>
