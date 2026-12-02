@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Libre_Baskerville } from "next/font/google";
 import { Nav } from "@/components/Nav";
-import { PetalTrail } from "@/components/PetalTrail";
 import { Seal } from "@/components/Seal";
 import { PlaceholderBanner } from "@/components/PlaceholderBanner";
 import "./globals.css";
@@ -21,7 +20,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${baskerville.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col overflow-x-clip text-ink">
-        <PetalTrail />
         <PlaceholderBanner />
         <Nav />
         <main className="flex-1">{children}</main>

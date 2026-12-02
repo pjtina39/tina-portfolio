@@ -1,4 +1,4 @@
-// A black and white name seal, the way a Chinese painter signs a scroll.
+// A cherry red name seal (the palette red, #8F1D22), the way a Chinese painter signs a scroll.
 // The form is 曾 (Zeng) in small seal script, drawn here as strokes. The
 // inner strokes of its two boxes are replaced by a T and a Z, so the seal
 // reads as the family name and the initials at once.
@@ -9,8 +9,8 @@
 export function Seal({ size = 34, className = "" }: { size?: number; className?: string }) {
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} className={className} aria-hidden>
-      <rect x="2" y="2" width="96" height="96" fill="#ffffff" />
-      <g fill="none" stroke="#151d29" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="2" width="96" height="96" fill="#8f1d22" />
+      <g fill="none" stroke="#ffffff" strokeLinecap="round" strokeLinejoin="round">
         <rect x="9" y="9" width="82" height="82" strokeWidth="2" />
         <g strokeWidth="4.6">
           {/* the two top strokes */}
