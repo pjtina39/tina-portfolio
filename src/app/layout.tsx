@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PlaceholderBanner />
         <Nav />
         <main className="flex-1">{children}</main>
-        <footer className="bg-ink text-moon">
+        <footer className="bg-chrome text-moon">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
             <Seal size={26} />
             <p className="text-xs text-moon/70">Tina Zeng · Built with Next.js and TypeScript · Deployed on Vercel</p>

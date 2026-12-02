@@ -1,14 +1,12 @@
 @import "tailwindcss";
 
 /*
- * Design: Song colours with generous white space. Every colour is a named
- * traditional Chinese colour, used in a 60 / 25 / 10 / 5 split:
- *   60  凝脂 congealed cream #F5F2E9 (page) and 月白 moon white #D6ECF0 (Projects band)
- *   25  天水碧 heaven-water jade #5AA4AE (hero, labels)
- *   10  红青 red-blue #1D405C and 獺見 otter black #151D29 (numbers band, footer, text)
- *    5  缃色 pale yellow #F0C239 (main button, highlight) and 朱櫻 cherry red #8F1D22 (small marks)
- * 墨灰 ink gray #758A99 draws the hairlines and 青白 blue white #C0EBD7 fills the badges.
- * The deep blue with red and white is also the British side of the page.
+ * Design: a four colour palette of traditional Chinese colours.
+ *   玄 mysterious black #622A1D (dark): text, and the header, hero, Contact and footer
+ *   月白 moon white #D6ECF0 (light): page and Projects band, with lighter tints for cards
+ *   朱 vermilion #FF4C00 (primary): main button, active link, small marks
+ *   墨灰 ink gray #758A99 (secondary): labels, hairlines
+ * The seal uses a deeper cinnabar #C8371D so it sits calmly on the dark brown.
  */
 @theme inline {
   --font-sans: var(--font-inter);
@@ -17,21 +15,30 @@
 }
 
 @theme {
-  --color-paper: #f5f2e9;
-  --color-jasmine: #fdfcf8;
-  --color-ink: #151d29;
-  --color-ink-soft: #37424f;
-  --color-ink-faint: #586573;
-  --color-navy: #1d405c;
-  --color-celadon: #5aa4ae;
+  --color-paper: #edf6f8;
+  --color-jasmine: #fafdfd;
+  --color-ink: #622a1d;
+  --color-ink-soft: #5b3e37;
+  --color-ink-faint: #5e707d;
+  --color-navy: #ff4c00;
+  --color-celadon: #758a99;
   --color-celadon-wash: #d6ecf0;
-  --color-celadon-deep: #1e506d;
+  --color-celadon-deep: #4e5f6b;
   --color-moon: #d6ecf0;
-  --color-bluewhite: #c0ebd7;
+  --color-bluewhite: #d6ecf0;
   --color-inkgray: #758a99;
-  --color-pop: #f0c239;
-  --color-cherry: #8f1d22;
-  --color-rule: #d9d4c6;
+  --color-pop: #ff4c00;
+  --color-cherry: #ff4c00;
+  --color-seal: #c8371d;
+  --color-seal-ink: #f4f1ea;
+  --color-rule: #c3d0d6;
+  /* Section colours, so each band can take its own palette colour. */
+  --color-chrome: #622a1d; /* header and footer */
+  --color-hero: #622a1d;
+  --color-hero-name: #ffffff;
+  --color-hero-ink: #d6ecf0;
+  --color-band: #d6ecf0; /* Projects band */
+  --color-contact: #622a1d;
 }
 
 html {

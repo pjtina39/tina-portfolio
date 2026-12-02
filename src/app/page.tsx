@@ -5,8 +5,8 @@ import { getProjects } from "@/lib/projects";
 
 const profile = profileJson as Profile;
 
-/** One palette colour for the bar on each toolkit card: jade, pale yellow, deep blue, blue white, cherry red. */
-const toolkitColours = ["#5aa4ae", "#f0c239", "#1d405c", "#c0ebd7", "#8f1d22"];
+/** One palette colour for the bar on each toolkit card: ink gray, vermilion, mysterious black, moon white, vermilion. */
+const toolkitColours = ["#758a99", "#ff4c00", "#622a1d", "#d6ecf0", "#c8371d"];
 
 const container = "mx-auto w-full max-w-6xl px-6";
 
@@ -43,17 +43,17 @@ export default function Home() {
   return (
     <>
       {/* ---------- Hero ---------- */}
-      <section className="bg-celadon text-ink">
+      <section className="bg-hero text-hero-ink">
         <div className={`${container} py-20 md:py-28`}>
-          <p className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-ink">
+          <p className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-hero-ink">
             <span className="h-2.5 w-2.5 bg-cherry" aria-hidden />
             {profile.headline} · {profile.location.split(",")[0]}
           </p>
-          <h1 className="mt-6 whitespace-nowrap font-serif text-6xl leading-none tracking-tight text-white sm:text-8xl md:text-9xl">{profile.name}</h1>
+          <h1 className="mt-6 whitespace-nowrap font-serif text-6xl leading-none tracking-tight text-hero-name sm:text-8xl md:text-9xl">{profile.name}</h1>
           {profile.tagline && (
-            <p className="mt-8 max-w-3xl text-balance font-serif text-3xl leading-[1.15] text-ink md:text-5xl">{profile.tagline}</p>
+            <p className="mt-8 max-w-3xl text-balance font-serif text-3xl leading-[1.15] text-hero-ink md:text-5xl">{profile.tagline}</p>
           )}
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink">{profile.intro}</p>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-hero-ink">{profile.intro}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 text-sm">
             <a href="#about" className="border border-ink bg-jasmine px-7 py-3.5 font-semibold text-ink shadow-[5px_5px_0_var(--color-navy)] transition hover:-translate-y-0.5 hover:bg-pop">
               About Me ↘
@@ -113,7 +113,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Projects and case studies: the main section ---------- */}
-      <section id="projects" className="scroll-mt-16 bg-moon">
+      <section id="projects" className="scroll-mt-16 bg-band">
         <div className={`${container} py-24`}>
           <SectionHead no="02" label="Projects & case studies">
             Selected work
@@ -150,7 +150,7 @@ export default function Home() {
       )}
 
       {/* ---------- Contact ---------- */}
-      <section id="contact" className="scroll-mt-16 bg-navy text-jasmine">
+      <section id="contact" className="scroll-mt-16 bg-contact text-jasmine">
         <div className={`${container} py-20`}>
           <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em]">
             <span className="bg-celadon px-2.5 py-1.5 font-mono text-ink">No. 04</span>
