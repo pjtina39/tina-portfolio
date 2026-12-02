@@ -35,7 +35,7 @@ export function ProjectGallery({ projects }: { projects: PortfolioProject[] }) {
             <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{p.intro}</p>
             <p className="mt-5 text-[11px] uppercase tracking-[0.15em] text-celadon-deep">{p.tags.join(" · ")}</p>
             <div className="mt-5 flex items-center justify-between text-sm">
-              <span className="text-ink group-hover:text-seal">Read the case study →</span>
+              <span className="text-ink group-hover:text-celadon-deep">Read the case study →</span>
               {p.github && (
                 <a href={p.github} className="relative z-10 text-ink-faint hover:text-celadon-deep">
                   GitHub ↗
@@ -54,12 +54,12 @@ export function ProjectGallery({ projects }: { projects: PortfolioProject[] }) {
             if (e.target === e.currentTarget) e.currentTarget.close();
           }}
           aria-label={`${open.title} case study`}
-          className="m-auto max-h-[92vh] w-[min(64rem,calc(100vw-2rem))] overflow-y-auto border border-rule bg-paper p-0 text-ink shadow-[0_30px_80px_-30px_rgba(31,36,38,0.6)] backdrop:bg-ink/45 backdrop:backdrop-blur-[2px]"
+          className="m-auto max-h-[92vh] w-[min(64rem,calc(100vw-2rem))] overflow-y-auto border border-rule bg-paper p-0 text-ink shadow-[0_30px_80px_-30px_rgba(31,36,38,0.6)] backdrop:bg-black/55 backdrop:backdrop-blur-[2px]"
         >
           <div className="h-[3px] bg-pop" />
           <div className="relative px-6 py-10 md:px-12">
             <form method="dialog" className="absolute right-4 top-4">
-              <button className="border border-rule bg-jasmine px-3 py-1.5 text-sm text-ink-soft hover:border-seal hover:text-seal">Close ✕</button>
+              <button className="border border-rule bg-jasmine px-3 py-1.5 text-sm text-ink-soft hover:border-celadon-deep hover:text-celadon-deep">Close ✕</button>
             </form>
             <CaseStudy project={open} />
           </div>

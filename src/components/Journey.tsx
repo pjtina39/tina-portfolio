@@ -33,7 +33,7 @@ export function Journey({ steps }: { steps: Step[] }) {
                         : "border-rule bg-paper group-hover:border-celadon-deep"
                   } ${st.year === "Next" ? "border-dashed" : ""}`}
                 />
-                <span className={`mt-4 font-serif text-lg transition-colors ${i === active ? "text-seal" : "text-ink-soft group-hover:text-ink"}`}>{st.year}</span>
+                <span className={`mt-4 font-serif text-lg transition-colors ${i === active ? "text-celadon-deep" : "text-ink-soft group-hover:text-ink"}`}>{st.year}</span>
                 {st.title && <span className="mt-1 text-xs leading-snug text-ink-faint">{st.title}</span>}
               </button>
             </li>

@@ -13,7 +13,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <Reveal>
       <section className="double-rule grid gap-6 pt-12 md:grid-cols-[200px_1fr] md:gap-12">
-        <h2 className="font-serif text-3xl text-ink">{title}</h2>
+        <h2 className="font-serif text-3xl text-ink">
+          <span className="border-b-4 border-pop pb-1">{title}</span>
+        </h2>
         <div>{children}</div>
       </section>
     </Reveal>
@@ -22,6 +24,11 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="text-xs uppercase tracking-[0.25em] text-celadon-deep">{children}</p>;
+}
+
+/** Solid colour label for the main sections: About me, The journey, Projects. */
+function Tag({ children }: { children: React.ReactNode }) {
+  return <p className="inline-block bg-tag px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-tag-text">{children}</p>;
 }
 
 export default function Home() {
@@ -41,10 +48,10 @@ export default function Home() {
           </h1>
           <p className="mt-8 max-w-lg font-serif text-xl leading-relaxed text-ink-soft">{profile.intro ?? profile.summary}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-            <a href="#projects" className="border border-ink bg-ink px-6 py-3 font-medium text-paper shadow-[4px_4px_0_var(--color-pop)] transition hover:-translate-y-0.5 hover:bg-ink-hover">
+            <a href="#projects" className="border border-btn bg-btn px-6 py-3 font-medium text-btn-text shadow-[4px_4px_0_var(--color-celadon)] transition hover:-translate-y-0.5 hover:bg-btn-hover">
               See my projects
             </a>
-            <a href="#about" className="border-b-2 border-pop pb-1 text-ink hover:text-seal">
+            <a href="#about" className="border-b-2 border-pop pb-1 text-ink hover:text-celadon-deep">
               About me
             </a>
           </div>
@@ -59,7 +66,7 @@ export default function Home() {
       </section>
 
       {profile.metrics && (
-        <section className="waves relative left-1/2 w-screen -translate-x-1/2 text-paper">
+        <section className="waves relative left-1/2 w-screen -translate-x-1/2 text-white">
           <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-pop" />
           <div aria-hidden className="absolute inset-x-0 top-[5px] h-px bg-celadon/60" />
           <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-y-12 px-6 py-16 md:grid-cols-4">
@@ -83,7 +90,7 @@ export default function Home() {
         <Reveal>
           <section className="grid gap-8 md:grid-cols-[200px_1fr] md:gap-12">
             <div>
-              <Eyebrow>About me</Eyebrow>
+              <Tag>About me</Tag>
               <h2 className="mt-3 font-serif text-4xl text-ink">{profile.name}</h2>
             </div>
             <p className="illuminated max-w-2xl font-serif text-xl leading-relaxed text-ink-soft">{profile.summary}</p>
@@ -93,7 +100,7 @@ export default function Home() {
         {profile.journey && (
           <Reveal>
             <section>
-              <Eyebrow>The journey</Eyebrow>
+              <Tag>The journey</Tag>
               <h2 className="mt-3 font-serif text-4xl text-ink">
                 Operator, analyst, <em className="emph">engineer</em>.
               </h2>
@@ -158,7 +165,7 @@ export default function Home() {
       {/* ---------- Projects ---------- */}
       <Reveal>
         <section id="projects" className="scroll-mt-24">
-          <Eyebrow>Projects</Eyebrow>
+          <Tag>Projects</Tag>
           <h2 className="mt-3 font-serif text-4xl text-ink md:text-5xl">What I&apos;m building</h2>
           <p className="mt-4 max-w-2xl text-ink-soft">
             Personal projects, each with a case study and a record of how it changed from version to version.
