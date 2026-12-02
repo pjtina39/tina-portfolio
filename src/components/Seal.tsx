@@ -3,33 +3,31 @@
 // inner strokes of its two boxes are replaced by a T and a Z, so the seal
 // reads as the family name and the initials at once.
 //
-// Two filters make it look pressed from a carved stone, not printed:
-// "seal-block" roughens the edge of the red and leaves specks where the ink
-// missed the paper; "seal-cut" roughens the carved lines and lets red break
-// into them. Both seals on the page share the same filter ids on purpose.
+// The outline is a perfect square with a straight inner border. Inside it,
+// two filters give the look of a stamp: "seal-block" leaves specks where the
+// ink missed the paper, and "seal-cut" lets red break into the carved lines.
+// A plain red frame drawn on top keeps the outer edge crisp. Both seals on
+// the page share the same filter ids on purpose.
 
 export function Seal({ size = 34, className = "" }: { size?: number; className?: string }) {
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} className={className} aria-hidden>
       <defs>
         <filter id="seal-block" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="warp" />
-          <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.2" result="rough" />
           <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="11" result="grain" />
           <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 16 -11.5" result="specks" />
-          <feComposite in="rough" in2="specks" operator="out" />
+          <feComposite in="SourceGraphic" in2="specks" operator="out" />
         </filter>
         <filter id="seal-cut" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="4" result="warp" />
-          <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.6" result="rough" />
           <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="23" result="wear" />
           <feColorMatrix in="wear" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -9.5" result="gaps" />
-          <feComposite in="rough" in2="gaps" operator="out" />
+          <feComposite in="SourceGraphic" in2="gaps" operator="out" />
         </filter>
       </defs>
-      <rect x="3" y="3" width="94" height="94" rx="6" fill="#c22a2e" filter="url(#seal-block)" />
+      <rect x="2" y="2" width="96" height="96" fill="#c22a2e" filter="url(#seal-block)" />
+      <rect x="3.5" y="3.5" width="93" height="93" fill="none" stroke="#c22a2e" strokeWidth="3" />
       <g fill="none" stroke="#fdfcf8" strokeLinecap="round" strokeLinejoin="round" filter="url(#seal-cut)">
-        <rect x="9" y="9" width="82" height="82" rx="3" strokeWidth="2" />
+        <rect x="9" y="9" width="82" height="82" strokeWidth="2" />
         <g strokeWidth="4.6">
           {/* the two top strokes */}
           <path d="M44,15 C44,23 40,27 26,30" />
