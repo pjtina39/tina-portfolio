@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 /*
- * Design: Song colours with generous white space. Every colour is a named
- * traditional Chinese colour, used in a 60 / 25 / 10 / 5 split:
- *   60  凝脂 congealed cream #F5F2E9 (page) and 月白 moon white #D6ECF0 (Projects band)
- *   25  天水碧 heaven-water jade #5AA4AE (hero, labels)
- *   10  红青 red-blue #1D405C and 獺見 otter black #151D29 (numbers band, footer, text)
- *    5  缃色 pale yellow #F0C239 (main button, highlight) and 朱櫻 cherry red #8F1D22 (small marks)
- * 墨灰 ink gray #758A99 draws the hairlines and 青白 blue white #C0EBD7 fills the badges.
- * The deep blue with red and white is also the British side of the page.
+ * Design: minimal and editorial. One narrow column on a cream page, serif
+ * headings, hairline rules and plenty of white space. Colour is used sparingly,
+ * and every colour is a named traditional Chinese colour:
+ *   凝脂 congealed cream #F5F2E9   the page
+ *   獺見 otter black     #151D29   text
+ *   红青 red-blue        #1D405C   links and small labels (text-safe on cream)
+ *   天水碧 heaven-water jade #5AA4AE   rules, underlines, the "completed" dot
+ *   缃色 pale yellow     #F0C239   the highlight, the active nav link, "in progress"
+ *   朱櫻 cherry red      #8F1D22   small marks; the seal is vermilion
+ *   墨灰 ink gray        #758A99   hairlines
  */
 @theme inline {
   --font-sans: var(--font-geist-sans);
@@ -25,7 +27,7 @@
   --color-navy: #1d405c;
   --color-celadon: #5aa4ae;
   --color-celadon-wash: #d6ecf0;
-  --color-celadon-deep: #1e506d;
+  --color-celadon-deep: #1d405c;
   --color-moon: #d6ecf0;
   --color-bluewhite: #c0ebd7;
   --color-inkgray: #758a99;
@@ -60,21 +62,24 @@ a, button { cursor: pointer; }
   color: var(--color-ink);
 }
 
-/* Highlight on key words: a solid pale yellow block behind the text. */
+/* Highlight on key words: a pale yellow marker stroke under the text. */
 .emph {
   font-style: italic;
-  color: var(--color-ink);
-  background: var(--color-pop);
-  padding: 0 0.14em;
+  background: linear-gradient(transparent 58%, var(--color-pop) 58% 92%, transparent 92%);
+  padding: 0 0.06em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
-/* Fine vertical rules for dark panels: woodblock column rules, or a pinstripe. */
-.ruled {
-  background-color: var(--color-navy);
-  background-image: repeating-linear-gradient(90deg, transparent 0 71px, rgb(214 236 240 / 0.07) 71px 72px);
+/* Text links: a jade underline that turns yellow on hover. */
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-celadon);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.15s;
 }
+.link:hover { text-decoration-color: var(--color-pop); }
 
 /* One fallen petal of the cursor trail: a white teardrop with a soft grey-green edge. */
 .petal {

@@ -45,22 +45,20 @@ export function Nav() {
   }
 
   return (
-    <header ref={watch} className="sticky top-0 z-20 border-b border-ink bg-paper/95 backdrop-blur">
-      <nav aria-label="Sections" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
+    <header ref={watch} className="sticky top-0 z-20 bg-paper/95 backdrop-blur">
+      <nav aria-label="Sections" className="mx-auto flex max-w-3xl items-center justify-between gap-4 border-b border-inkgray/50 px-6 py-4">
         {/* "#top" scrolls to the top of the page without needing a target element. */}
-        <a href="#top" className="flex shrink-0 items-center gap-3 font-serif text-xl text-ink">
-          <Seal size={38} />
+        <a href="#top" className="flex shrink-0 items-center gap-3 font-serif text-lg text-ink">
+          <Seal size={32} />
           <span className="hidden sm:inline">Tina Zeng</span>
         </a>
-        <ul className="flex gap-0.5 text-sm font-medium text-ink sm:gap-1">
+        <ul className="flex gap-4 text-sm text-ink-soft sm:gap-6">
           {links.map((l) => (
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
                 aria-current={active === l.id ? "true" : undefined}
-                className={`block border px-2.5 py-1.5 transition-colors sm:px-3 ${
-                  active === l.id ? "border-ink bg-pop" : "border-transparent hover:border-ink"
-                }`}
+                className={`border-b-2 pb-1 transition-colors hover:text-ink ${active === l.id ? "border-pop text-ink" : "border-transparent"}`}
               >
                 {l.label}
               </a>

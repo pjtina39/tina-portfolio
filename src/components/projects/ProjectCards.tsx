@@ -42,7 +42,7 @@ function VersionHistory({ project }: { project: PortfolioProject }) {
               <Label>Experiments</Label>
               <div className="mt-2 space-y-4">
                 {v.experiments.map((e) => (
-                  <div key={e.question} className="border border-rule bg-paper p-5 text-sm leading-relaxed">
+                  <div key={e.question} className="border border-rule bg-jasmine p-5 text-sm leading-relaxed">
                     <p className="font-serif text-lg text-ink">{e.question}</p>
                     <p className="mt-3 text-ink-soft">
                       <span className="font-medium text-ink">Result: </span>
@@ -77,60 +77,61 @@ function VersionHistory({ project }: { project: PortfolioProject }) {
 }
 
 /**
- * One card per project. Each card is a native <details>: the summary row is
- * always visible, and clicking it opens the case study in place, so there are
- * no separate project pages and no script.
+ * One row per project. Each row is a native <details>: the summary is always
+ * visible, and clicking it opens the case study in place, so there are no
+ * separate project pages and no script.
  */
 export function ProjectCards({ projects }: { projects: PortfolioProject[] }) {
   return (
-    <div className="space-y-6">
-      {projects.map((p, i) => {
+    <div className="border-t border-ink">
+      {projects.map((p) => {
         const done = p.status === "complete";
         return (
-          <details key={p.slug} className="group border border-ink bg-jasmine shadow-[6px_6px_0_var(--color-navy)] open:shadow-[6px_6px_0_var(--color-celadon)]">
-            <summary className="block cursor-pointer list-none p-6 md:p-8 [&::-webkit-details-marker]:hidden">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <span className="font-mono text-xs text-celadon-deep">{String(i + 1).padStart(2, "0")}</span>
-                <span
-                  className={`border border-ink px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink ${done ? "bg-bluewhite" : "bg-pop"}`}
-                >
+          <details key={p.slug} className="group border-b border-ink">
+            <summary className="block cursor-pointer list-none py-7 [&::-webkit-details-marker]:hidden">
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-[0.15em] text-ink-faint">
+                <span className="flex items-center gap-2 font-semibold text-ink">
+                  <span aria-hidden className={`h-2.5 w-2.5 rounded-full border border-ink ${done ? "bg-celadon" : "bg-pop"}`} />
                   {statusLabel[p.status]}
                 </span>
-                <span className="text-xs uppercase tracking-[0.15em] text-ink-faint">{p.context}</span>
-              </div>
-              <h3 className="mt-4 font-serif text-2xl leading-snug text-ink md:text-3xl">{p.title}</h3>
-              <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">{p.intro}</p>
-              <p className="mt-4 text-[11px] uppercase tracking-[0.15em] text-celadon-deep">{p.tags.join(" · ")}</p>
-              <p className="mt-5 text-sm font-medium text-ink">
-                <span className="border-b-2 border-pop pb-0.5 group-open:hidden">Read the case study</span>
-                <span className="hidden border-b-2 border-pop pb-0.5 group-open:inline">Close the case study</span>
-                <span aria-hidden className="ml-2 inline-block transition-transform group-open:rotate-45">+</span>
+                <span aria-hidden>·</span>
+                <span>{p.context}</span>
+              </p>
+              <h3 className="mt-3 font-serif text-2xl leading-snug text-ink group-hover:text-celadon-deep">{p.title}</h3>
+              <p className="mt-2 leading-relaxed text-ink-soft">{p.intro}</p>
+              <p className="mt-4 text-sm font-medium text-ink">
+                <span className="link group-open:hidden">Read the case study ↘</span>
+                <span className="link hidden group-open:inline">Close the case study ↖</span>
               </p>
             </summary>
 
-            <div className="border-t border-ink px-6 pb-8 pt-2 md:px-8">
-              <dl className="divide-y divide-rule">
+            <div className="pb-9">
+              <dl className="border-l-2 border-celadon pl-5 md:pl-7">
                 {sections.map(([key, label]) => {
                   const text = p.caseStudy[key];
                   if (!text) return null;
                   return (
-                    <div key={key} className="grid gap-2 py-5 md:grid-cols-[220px_1fr] md:gap-8">
-                      <dt className="font-serif text-lg text-ink">{label}</dt>
-                      <dd className="max-w-2xl leading-relaxed text-ink-soft">{text}</dd>
+                    <div key={key} className="py-3.5">
+                      <dt className="text-xs uppercase tracking-[0.2em] text-celadon-deep">{label}</dt>
+                      <dd className="mt-1.5 leading-relaxed text-ink-soft">{text}</dd>
                     </div>
                   );
                 })}
+                <div className="py-3.5">
+                  <dt className="text-xs uppercase tracking-[0.2em] text-celadon-deep">Built with</dt>
+                  <dd className="mt-1.5 leading-relaxed text-ink-soft">{p.tags.join(", ")}</dd>
+                </div>
               </dl>
 
               {(p.github || p.demo) && (
-                <p className="mt-4 flex flex-wrap gap-6 text-sm font-medium">
+                <p className="mt-6 flex flex-wrap gap-8 text-sm font-medium text-ink">
                   {p.github && (
-                    <a href={p.github} className="border-b-2 border-celadon pb-0.5 text-ink hover:text-celadon-deep">
+                    <a href={p.github} className="link">
                       GitHub ↗
                     </a>
                   )}
                   {p.demo && (
-                    <a href={p.demo} className="border-b-2 border-celadon pb-0.5 text-ink hover:text-celadon-deep">
+                    <a href={p.demo} className="link">
                       Demo ↗
                     </a>
                   )}
@@ -138,10 +139,10 @@ export function ProjectCards({ projects }: { projects: PortfolioProject[] }) {
               )}
 
               {p.versions.length > 0 && (
-                <details className="group/v mt-8 border-t border-rule pt-5">
-                  <summary className="cursor-pointer list-none font-serif text-lg text-ink [&::-webkit-details-marker]:hidden">
-                    Version history
-                    <span aria-hidden className="ml-2 inline-block text-base transition-transform group-open/v:rotate-45">+</span>
+                <details className="group/v mt-8">
+                  <summary className="cursor-pointer list-none text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
+                    <span className="link group-open/v:hidden">Version history ↘</span>
+                    <span className="link hidden group-open/v:inline">Close version history ↖</span>
                   </summary>
                   <VersionHistory project={p} />
                 </details>
