@@ -7,6 +7,16 @@ import { getProjects } from "@/lib/projects";
 
 const profile = profileJson as Profile;
 
+/** The palette, with each colour's traditional Chinese name. */
+const swatches = [
+  { zh: "天水碧", en: "Heaven-water jade", hex: "#5AA4AE" },
+  { zh: "月白", en: "Moon white", hex: "#D6ECF0" },
+  { zh: "红青", en: "Red-blue", hex: "#1D405C" },
+  { zh: "缃色", en: "Pale yellow", hex: "#F0C239" },
+  { zh: "青白", en: "Blue white", hex: "#C0EBD7" },
+  { zh: "朱櫻", en: "Cherry red", hex: "#8F1D22" },
+];
+
 const container = "mx-auto w-full max-w-6xl px-6";
 
 /** Section opener: a numbered jade label, then the heading, on a navy rule. */
@@ -14,7 +24,7 @@ function SectionHead({ no, label, children, onDark = false }: { no: string; labe
   return (
     <div className="border-t-2 border-ink pt-5">
       <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em]">
-        <span className="bg-celadon px-2.5 py-1.5 font-mono text-navy">No. {no}</span>
+        <span className="bg-celadon px-2.5 py-1.5 font-mono text-ink">No. {no}</span>
         <span className={onDark ? "text-ink" : "text-celadon-deep"}>{label}</span>
       </p>
       <h2 className="mt-6 max-w-3xl font-serif text-4xl leading-[1.12] text-ink md:text-5xl">{children}</h2>
@@ -28,7 +38,7 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
     <Reveal>
       <section className="grid gap-5 border-t border-inkgray/60 pt-8 md:grid-cols-[220px_1fr] md:gap-12">
         <h3 className="font-serif text-2xl text-ink">
-          <span className="mr-3 inline-block h-2.5 w-2.5 bg-pop align-middle" aria-hidden />
+          <span className="mr-3 inline-block h-2.5 w-2.5 bg-cherry align-middle" aria-hidden />
           {title}
         </h3>
         <div>{children}</div>
@@ -40,58 +50,57 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
 export default function Home() {
   return (
     <>
-      {/* ---------- Hero: navy panel with a hairline frame ---------- */}
-      <section className="ruled text-jasmine">
-        <div className={`${container} py-6 md:py-8`}>
-          <div className="border border-moon/35 p-[5px]">
-            <div className="border border-moon/20 px-6 py-14 md:px-14 md:py-20">
-              <div className="hero-in">
-                <p className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-moon">
-                  <span className="h-px w-10 bg-pop" aria-hidden />
-                  {profile.headline.split("·")[0].trim()}
-                  {profile.location && ` · ${profile.location.split(",")[0]}`}
-                </p>
-                <h1 className="mt-8 font-serif text-5xl leading-[1.08] tracking-tight text-jasmine md:text-7xl">
-                  From operations
-                  <br />
-                  to <em className="emph">production AI</em>.
-                </h1>
-                <p className="mt-8 max-w-xl text-lg leading-relaxed text-moon">{profile.intro ?? profile.summary}</p>
-                <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 text-sm">
-                  <a href="#projects" className="bg-pop px-6 py-3 font-semibold text-navy shadow-[5px_5px_0_var(--color-celadon)] transition hover:-translate-y-0.5 hover:bg-jasmine">
-                    See my projects
-                  </a>
-                  <a href="#about" className="border-b-2 border-celadon pb-1 font-medium text-jasmine hover:text-pop">
-                    About me
-                  </a>
-                  {profile.links.map((l) => (
-                    <a key={l.url} href={l.url} className="text-moon/80 hover:text-pop">
-                      {l.label} ↗
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              {profile.metrics && (
-                <dl className="mt-16 grid grid-cols-2 border-t border-moon/30 md:grid-cols-4">
-                  {profile.metrics.map((m, i) => (
-                    <div key={m.label} className={`pt-7 pr-4 ${i > 0 ? "md:border-l md:border-moon/20 md:pl-7" : ""} ${i > 1 ? "mt-6 md:mt-0" : ""}`}>
-                      <dt className="font-serif text-4xl leading-none tracking-tight text-jasmine">
-                        {m.value}
-                        {m.to && <span className="mt-2 block text-xl italic text-pop">→ {m.to}</span>}
-                      </dt>
-                      <dd className="mt-4 max-w-[14rem] text-sm leading-snug text-moon/85">{m.label}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
+      {/* ---------- Hero: heaven-water jade ---------- */}
+      <section className="bg-celadon text-ink">
+        <div className={`${container} py-20 md:py-28`}>
+          <div className="hero-in">
+            <p className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-ink">
+              <span className="h-2.5 w-2.5 bg-cherry" aria-hidden />
+              {profile.headline.split("·")[0].trim()}
+              {profile.location && ` · ${profile.location.split(",")[0]}`}
+            </p>
+            <h1 className="mt-8 font-serif text-5xl leading-[1.08] tracking-tight text-ink md:text-7xl lg:text-8xl">
+              From operations
+              <br />
+              to <em className="emph">production AI</em>.
+            </h1>
+            <p className="mt-9 max-w-xl text-lg leading-relaxed text-ink">{profile.intro ?? profile.summary}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 text-sm">
+              <a href="#projects" className="bg-pop px-7 py-3.5 font-semibold text-ink shadow-[5px_5px_0_var(--color-navy)] transition hover:-translate-y-0.5 hover:bg-jasmine">
+                See my projects
+              </a>
+              <a href="#about" className="border-b-2 border-ink pb-1 font-semibold text-ink hover:border-jasmine hover:text-jasmine">
+                About me
+              </a>
+              {profile.links.map((l) => (
+                <a key={l.url} href={l.url} className="font-medium text-ink/80 hover:text-jasmine">
+                  {l.label} ↗
+                </a>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
+      {/* ---------- Numbers: deep blue band ---------- */}
+      {profile.metrics && (
+        <section className="ruled text-jasmine">
+          <dl className={`${container} grid grid-cols-2 gap-y-10 py-14 md:grid-cols-4`}>
+            {profile.metrics.map((m, i) => (
+              <div key={m.label} className={`pr-4 ${i > 0 ? "md:border-l md:border-moon/25 md:pl-8" : ""}`}>
+                <dt className="font-serif text-4xl leading-none tracking-tight text-jasmine md:text-5xl">
+                  {m.value}
+                  {m.to && <span className="mt-2 block text-xl italic text-pop md:text-2xl">→ {m.to}</span>}
+                </dt>
+                <dd className="mt-4 max-w-[14rem] text-sm leading-snug text-moon">{m.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       {/* ---------- About me ---------- */}
-      <div id="about" className={`${container} scroll-mt-20 space-y-20 py-24`}>
+      <div id="about" className={`${container} scroll-mt-20 space-y-24 py-28`}>
         <Reveal>
           <SectionHead no="01" label="About me">
             {profile.name}
@@ -163,8 +172,8 @@ export default function Home() {
       </div>
 
       {/* ---------- Projects: moon white band ---------- */}
-      <section id="projects" className="ruled-light scroll-mt-16 border-y-2 border-ink">
-        <div className={`${container} py-24`}>
+      <section id="projects" className="scroll-mt-16 bg-moon">
+        <div className={`${container} py-28`}>
           <Reveal>
             <SectionHead no="02" label="Projects" onDark>
               What I&apos;m building
@@ -177,6 +186,23 @@ export default function Home() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      {/* ---------- Colophon: the colours of this page, by their traditional names ---------- */}
+      <section aria-label="Colours on this page" className={`${container} py-16`}>
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-celadon-deep">Colours on this page</p>
+        <ul className="mt-6 grid grid-cols-2 gap-px border border-ink bg-ink sm:grid-cols-3 lg:grid-cols-6">
+          {swatches.map((c) => (
+            <li key={c.hex} className="bg-jasmine">
+              <div className="h-16" style={{ background: c.hex }} />
+              <div className="px-3 py-3">
+                <p className="font-serif text-lg leading-none text-ink" lang="zh">{c.zh}</p>
+                <p className="mt-1.5 text-xs text-ink-soft">{c.en}</p>
+                <p className="mt-1 font-mono text-[11px] uppercase text-ink-faint">{c.hex}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );

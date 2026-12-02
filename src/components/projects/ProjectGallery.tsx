@@ -27,7 +27,7 @@ export function ProjectGallery({ projects }: { projects: PortfolioProject[] }) {
           <article key={p.slug} className="group relative flex h-full flex-col border border-ink bg-jasmine p-7 shadow-[6px_6px_0_var(--color-navy)] transition duration-200 hover:-translate-y-1 hover:shadow-[10px_10px_0_var(--color-celadon)]">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs text-celadon-deep">{String(i + 1).padStart(2, "0")}</span>
-              <span className="border border-ink bg-bluewhite px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-navy">{statusLabel[p.status]}</span>
+              <span className="border border-ink bg-bluewhite px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink">{statusLabel[p.status]}</span>
             </div>
             <h3 className="mt-5 font-serif text-2xl leading-snug text-ink">
               <button type="button" onClick={() => setOpenSlug(p.slug)} className="text-left after:absolute after:inset-0">
@@ -56,7 +56,7 @@ export function ProjectGallery({ projects }: { projects: PortfolioProject[] }) {
             if (e.target === e.currentTarget) e.currentTarget.close();
           }}
           aria-label={`${open.title} case study`}
-          className="m-auto max-h-[92vh] w-[min(64rem,calc(100vw-2rem))] overflow-y-auto border-2 border-ink bg-paper p-0 text-ink shadow-[10px_10px_0_var(--color-celadon)] backdrop:bg-navy/70 backdrop:backdrop-blur-[2px]"
+          className="m-auto max-h-[92vh] w-[min(64rem,calc(100vw-2rem))] overflow-y-auto border-2 border-ink bg-paper p-0 text-ink shadow-[10px_10px_0_var(--color-celadon)] backdrop:bg-ink/70 backdrop:backdrop-blur-[2px]"
         >
           <div className="h-[6px] bg-navy" />
           <div className="relative px-6 py-10 md:px-12">

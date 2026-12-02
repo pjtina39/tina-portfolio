@@ -22,7 +22,7 @@ export function CaseStudy({ project }: { project: PortfolioProject }) {
     <div className="space-y-12">
       <section>
         <div className="flex flex-wrap items-center gap-3">
-          <span className="border border-ink bg-bluewhite px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-navy">{statusLabel[project.status]}</span>
+          <span className="border border-ink bg-bluewhite px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink">{statusLabel[project.status]}</span>
           {project.github && (
             <a href={project.github} className="text-sm text-ink-faint hover:text-celadon-deep">
               GitHub ↗
