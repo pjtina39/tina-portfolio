@@ -12,9 +12,9 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const baskerville = Libre_Baskerville({ variable: "--font-baskerville", subsets: ["latin"], weight: ["400", "700"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
-  title: "Tina · AI Researcher and Forward Deployed Engineer",
+  title: "Applied AI & Data Science Portfolio | Tina Zeng",
   description:
-    "Portfolio: experience, projects, case studies and how each project evolved.",
+    "Applied AI and data science portfolio: projects, case studies, technical toolkit and contact.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -25,10 +25,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PlaceholderBanner />
         <Nav />
         <main className="flex-1">{children}</main>
-        <footer className="ruled text-moon">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-10">
-            <p className="flex items-center gap-3 font-serif text-lg text-jasmine">
-              <Seal size={30} />
+        <footer className="bg-ink text-moon">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
+            <p className="flex items-center gap-3 font-serif text-base text-jasmine">
+              <Seal size={26} />
               Tina Zeng
             </p>
             <p className="text-xs text-moon/70">Built with Next.js and TypeScript · Deployed on Vercel via GitHub Actions CI</p>

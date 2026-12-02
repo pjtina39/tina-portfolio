@@ -1,103 +1,61 @@
 {
   "name": "Tina Zeng",
-  "headline": "Applied AI Researcher · LLM evaluation, entity resolution and retrieval",
-  "tagline": "I turn manual operations into measured, production LLM pipelines.",
-  "intro": "I build LLM pipelines for work I used to do by hand, and I measure them on quality, cost and reliability.",
+  "headline": "Applied AI · Data Science",
+  "tagline": "Building AI that delivers real-world impact.",
+  "intro": "I combine applied AI research, data science and product thinking to build, evaluate and deliver AI solutions that solve real business problems.",
   "location": "London, UK",
-  "summary": "Applied AI researcher with a BSc in Mathematics. I started in operations and product analytics, taught myself analytics engineering, and now build and evaluate LLM pipelines that run in production. I've been the operator who did the work by hand, so I build AI for how the work is actually done, and I measure it on quality, cost and reliability.",
-  "metrics": [
-    {
-      "value": "6.5 days",
-      "to": "minutes",
-      "label": "to match 1,000 companies to a database"
-    },
-    {
-      "value": "94–97%",
-      "label": "agreement with human annotators"
-    },
-    {
-      "value": "1,350",
-      "to": "3.7 hrs",
-      "label": "of research work a month, automated"
-    },
-    {
-      "value": "−97%",
-      "label": "cost per entity researched"
-    }
-  ],
-  "journey": [
-    {
-      "year": "2015",
-      "title": "Mathematics, UCL",
-      "text": "Maths degree, UCL."
-    },
-    {
-      "year": "2017",
-      "title": "Business Executive",
-      "text": "Built an overseas operations team."
-    },
-    {
-      "year": "2019",
-      "title": "Product analytics",
-      "text": "Product and growth analytics at a startup."
-    },
-    {
-      "year": "2022",
-      "title": "Product Analyst",
-      "text": "Ran AI data operations for enterprise clients."
-    },
-    {
-      "year": "2023",
-      "title": "Self-taught engineer",
-      "text": "Taught myself dbt, Git and Python."
-    },
-    {
-      "year": "2025",
-      "title": "Associate AI Researcher",
-      "text": "Building and evaluating LLM pipelines in production."
-    },
-    {
-      "year": "Next",
-      "title": "",
-      "text": ""
-    }
-  ],
-  "featured": [
-    {
-      "title": "Entity resolution with LLMs",
-      "blurb": "Matches client company lists to a database at 94–97% human agreement. Days of manual work, now minutes.",
-      "tags": [
-        "LLMs",
-        "Evaluation",
-        "Pipelines"
-      ]
-    },
-    {
-      "title": "Research agents",
-      "blurb": "Web-search LLM workflows that research entities and find trigger words. 97% cheaper, hours to minutes.",
-      "tags": [
-        "Agents",
-        "Automation"
-      ]
-    },
-    {
-      "title": "Model evaluation at scale",
-      "blurb": "Reproducible benchmarks on AWS Bedrock that picked the production LLM and found 25% cost savings.",
-      "tags": [
-        "Benchmarking",
-        "AWS"
-      ]
-    }
-  ],
+  "summary": "With over seven years of experience across product, data analytics and applied AI, I combine mathematical foundations, technical problem-solving and business understanding to deliver practical solutions.",
   "toolkit": [
-    "Python",
-    "SQL",
-    "dbt",
-    "LLMs",
-    "RAG",
-    "Evaluation",
-    "AWS Bedrock",
-    "Next.js"
+    {
+      "group": "Applied AI",
+      "items": [
+        "LLM pipelines",
+        "Prompt design",
+        "Retrieval and RAG",
+        "Agentic web-search workflows",
+        "Entity resolution"
+      ]
+    },
+    {
+      "group": "Machine Learning",
+      "items": [
+        "NLP",
+        "Named entity recognition",
+        "Text classification",
+        "Sentence embeddings",
+        "Gradient boosting (LightGBM)"
+      ]
+    },
+    {
+      "group": "Evaluation & Research",
+      "items": [
+        "Model benchmarking",
+        "Agreement with human annotators",
+        "Run-to-run consistency and prompt sensitivity",
+        "Error analysis",
+        "A/B testing"
+      ]
+    },
+    {
+      "group": "Data & Engineering",
+      "items": [
+        "Python",
+        "SQL and dbt",
+        "AWS Bedrock",
+        "DVC, Git and CI/CD",
+        "Next.js and TypeScript"
+      ]
+    },
+    {
+      "group": "Product & Delivery",
+      "items": [
+        "Product analytics",
+        "Reporting to senior leadership",
+        "Enterprise client delivery",
+        "Supplier quality and SLAs",
+        "Agile delivery"
+      ]
+    }
   ],
   "links": [
     {

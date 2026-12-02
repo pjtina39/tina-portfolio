@@ -8,13 +8,13 @@ export interface Profile {
   headline: string;
   tagline?: string;
   intro?: string;
-  metrics?: { value: string; to?: string; label: string }[];
-  journey?: { year: string; title: string; text: string }[];
-  featured?: { title: string; blurb: string; tags: string[]; url?: string }[];
-  toolkit?: string[];
+  /** skills grouped into a few named categories */
+  toolkit?: { group: string; items: string[] }[];
   location: string;
   summary: string;
   links: { label: string; url: string }[];
+  /** public contact address for the Contact section; leave out to hide the link */
+  email?: string;
   /** true while the profile still contains placeholder text */
   placeholder?: boolean;
   skills: { id: SkillId; level: "expert" | "strong" | "working" }[];
@@ -50,25 +50,35 @@ export interface Highlight {
 }
 
 // ---------------------------------------------------------------------------
-// Project gallery (/#projects). One file per project in src/data/projects/.
+// Projects and case studies (/#projects). One file per project in src/data/projects/.
 // Separate from `Project` above, which is CV evidence inside profile.json.
 
-export type ProjectStatus = "in-progress" | "complete" | "paused" | "planned";
+export type ProjectStatus = "in-progress" | "complete";
 
 export interface PortfolioProject {
   /** unique id for the project */
   slug: string;
   title: string;
-  /** one or two sentences for the gallery card */
+  /** one or two sentences shown on the closed card */
   intro: string;
   status: ProjectStatus;
+  /** where the work was done, e.g. "Professional work" or "Personal project" */
+  context: string;
   /** public repo link; leave out for private repos */
   github?: string;
+  /** live demo link, when there is one */
+  demo?: string;
   tags: string[];
-  /** false = draft: hidden from the gallery */
+  /** false = draft: hidden from the page */
   published: boolean;
-  /** leave out to show the "coming soon" placeholder */
-  caseStudy?: { problem: string; approach: string; results: string; learned: string };
+  caseStudy: {
+    problem: string;
+    approach: string;
+    contribution: string;
+    /** leave out when the project has no evaluation to report */
+    evaluation?: string;
+    outcomes: string;
+  };
   /** oldest first; can be empty */
   versions: ProjectVersion[];
 }

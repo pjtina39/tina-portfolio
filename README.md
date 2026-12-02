@@ -1,12 +1,14 @@
-# Tina's portfolio
+# Applied AI and data science portfolio
 
-A personal portfolio: experience, plus a gallery of projects with case studies and
-version histories.
+A one-page portfolio. Projects and case studies are the main section.
 
-Everything is on one page (`/`):
+Everything is on one page (`/`), with a sticky navigation that scrolls to each section and highlights the one in view:
 
-- **About me** (`/#about`): intro, career timeline, experience, selected work and toolkit, from `src/data/profile.json`.
-- **Projects** (`/#projects`): gallery of personal projects from `src/data/projects/`. Clicking a card opens its case study and version history in a reader on the same page.
+- **Hero**: label, headline, short description and links to projects, GitHub and LinkedIn.
+- **About me** (`/#about`): a short summary, experience and education, from `src/data/profile.json`.
+- **Projects and case studies** (`/#projects`): one card per project from `src/data/projects/`. Clicking a card opens its case study in place.
+- **Technical toolkit** (`/#toolkit`): skills in five groups, from `toolkit` in `profile.json`.
+- **Contact** (`/#contact`): LinkedIn and GitHub, plus email when `email` is set in `profile.json`.
 
 ## Architecture in one paragraph
 
@@ -32,16 +34,17 @@ history belong in `/private/` (git-ignored) or, later, a private database.
 
 ## Add a project
 
-The gallery and each project's case study reader are built from one file per project in
-`src/data/projects/`. No page code changes per project.
+Each card and its case study are built from one file per project in `src/data/projects/`.
+No page code changes per project.
 
-1. Copy `src/data/projects/find-my-next-job.ts` to `src/data/projects/<new-slug>.ts` and fill it in.
-   Leave out `caseStudy` to show the "coming soon" placeholder; set `published: false` to hide it.
-2. Import it in `src/lib/projects.ts` and add it to the `all` list.
+1. Copy a file in `src/data/projects/` to `src/data/projects/<new-slug>.ts` and fill it in.
+   `caseStudy` has five parts: problem, approach, contribution, evaluation (optional) and outcomes.
+   Set `status` to `complete` or `in-progress`, and `published: false` to hide the project.
+2. Import it in `src/lib/projects.ts` and add it to the `all` list, in display order.
 3. Open a pull request. CI type-checks the file against `PortfolioProject` (`src/lib/types.ts`),
    Vercel gives a preview link, and merging publishes it.
 
-Only public, approved content goes in these files: no employer names or private data.
+Only public, approved content goes in these files: no client names, internal tool names or private data.
 
 ## Deploy
 

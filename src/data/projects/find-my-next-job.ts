@@ -8,9 +8,22 @@ export const findMyNextJob: PortfolioProject = {
   intro:
     "A career agent that checks a job description against my career evidence and drafts a tailored CV and cover letter. A human makes every decision.",
   status: "in-progress",
+  context: "Personal project",
   github: "https://github.com/pjtina39/find-my-next-job",
   tags: ["Python", "Embeddings", "LLM evaluation", "Human in the loop"],
   published: true,
+  caseStudy: {
+    problem:
+      "Tailoring a CV and cover letter to each job is slow, and a generated document is only useful if every claim in it is true.",
+    approach:
+      "A command-line pipeline with one step per command: ingest the job description, label it, match it against my career evidence, decide, generate documents, review. Matching uses SBERT sentence embeddings, with a separate job-level score from an LLM judge. Every generated CV line cites the evidence it uses, and a claim check flags numbers and claims the evidence doesn't support.",
+    contribution:
+      "A personal project. I design the pipeline, set the evaluation rules and label every job myself. A human makes every decision and approves every document.",
+    evaluation:
+      "My apply or skip label is saved before any model runs, so the model can't anchor my judgement. On the first baseline job the embedding fit score was 0.397, which meant skip, while my label was apply. The LLM judge scored 0.83 and agreed with my label. Cosine similarity measured topic, not whether evidence meets a requirement.",
+    outcomes:
+      "Work in progress. v0.1 runs one real job end to end and v0.2 finds jobs from approved searches. The first run is frozen as a baseline, so every later change is measured against the same job.",
+  },
   versions: [
     {
       version: "v0.1",
