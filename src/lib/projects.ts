@@ -5,7 +5,7 @@ import { findMyNextJob } from "@/data/projects/find-my-next-job";
 
 const all: PortfolioProject[] = [findMyNextJob];
 
-/** Display text for each status, shared by the gallery and project pages. */
+/** Display text for each status, shared by the gallery and the case study reader. */
 export const statusLabel: Record<ProjectStatus, string> = {
   "in-progress": "In progress",
   complete: "Complete",
@@ -18,7 +18,3 @@ export function getProjects(): PortfolioProject[] {
   return all.filter((p) => p.published);
 }
 
-/** One published project by slug, or undefined (the page then shows a 404). */
-export function getProject(slug: string): PortfolioProject | undefined {
-  return getProjects().find((p) => p.slug === slug);
-}

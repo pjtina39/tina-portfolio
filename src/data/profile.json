@@ -25,62 +25,36 @@
       "label": "cost per entity researched"
     }
   ],
-  "story": {
-    "title": "Two coasts",
-    "paragraphs": [
-      "Fujian, on China's south-east coast, is where I'm from. In the Song dynasty its port of Quanzhou was one of the busiest on the Maritime Silk Road, and the province is still known for its tea and its jasmine.",
-      "I studied Mathematics at UCL from 2011, then took a master's at Loughborough University London, and I have built my career in London since: operations, then product analytics, then AI research.",
-      "I speak Mandarin and English. I've been the operator who did the work by hand, so I build AI for how the work is actually done, and I measure it on quality, cost and reliability."
-    ]
-  },
   "journey": [
     {
-      "year": "Roots",
-      "title": "Fujian, China",
-      "text": "Where I'm from: a coast of tea gardens, jasmine and old Maritime Silk Road ports.",
-      "place": "China"
-    },
-    {
-      "year": "2011",
-      "title": "Mathematics, UCL",
-      "text": "BSc Mathematics at University College London, 2011–2015.",
-      "place": "London"
-    },
-    {
       "year": "2015",
-      "title": "MSc, Loughborough",
-      "text": "MSc Entrepreneurship and Innovation Management, Loughborough University London.",
-      "place": "London"
+      "title": "Mathematics, UCL",
+      "text": "Maths degree, UCL."
     },
     {
       "year": "2017",
       "title": "Business Executive",
-      "text": "Set up and managed an overseas operations team.",
-      "place": "London"
+      "text": "Built an overseas operations team."
     },
     {
       "year": "2019",
       "title": "Product analytics",
-      "text": "Product and customer analytics at a London startup.",
-      "place": "London"
+      "text": "Product and growth analytics at a startup."
     },
     {
       "year": "2022",
       "title": "Product Analyst",
-      "text": "Ran AI data operations for enterprise clients.",
-      "place": "London"
+      "text": "Ran AI data operations for enterprise clients."
     },
     {
       "year": "2023",
       "title": "Self-taught engineer",
-      "text": "Taught myself dbt, Git and Python.",
-      "place": "London"
+      "text": "Taught myself dbt, Git and Python."
     },
     {
       "year": "2025",
       "title": "Associate AI Researcher",
-      "text": "Building and evaluating LLM pipelines in production.",
-      "place": "London"
+      "text": "Building and evaluating LLM pipelines in production."
     },
     {
       "year": "Next",

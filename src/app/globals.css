@@ -30,6 +30,7 @@
 
 html {
   background: var(--color-paper);
+  scroll-behavior: smooth;
 }
 
 /* Paper: faint vertical laid lines (like hand-made paper and ruled vellum) over a warm wash. */
@@ -108,4 +109,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .sail, .swell, .mist, .hero-in > * { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
 }

@@ -1,18 +1,5 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { getProject, getProjects, statusLabel } from "@/lib/projects";
-
-// Build one static page per published project at build time.
-export function generateStaticParams() {
-  return getProjects().map((p) => ({ slug: p.slug }));
-}
-
-export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const project = getProject(slug);
-  return { title: project ? `${project.title} · Tina` : "Project not found · Tina" };
-}
+import type { PortfolioProject } from "@/lib/types";
+import { statusLabel } from "@/lib/projects";
 
 const caseStudyHeadings = [
   ["problem", "Problem"],
@@ -22,42 +9,31 @@ const caseStudyHeadings = [
 ] as const;
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
-  return <h2 className="border-t border-rule pt-10 font-serif text-3xl text-ink">{children}</h2>;
+  return <h3 className="double-rule pt-8 font-serif text-3xl text-ink">{children}</h3>;
 }
 
 function SubHeading({ children }: { children: React.ReactNode }) {
-  return <h4 className="mt-6 text-xs uppercase tracking-[0.2em] text-celadon-deep">{children}</h4>;
+  return <h5 className="mt-6 text-xs uppercase tracking-[0.2em] text-celadon-deep">{children}</h5>;
 }
 
-export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
-  const { slug } = await params;
-  const project = getProject(slug);
-  // Unknown or unpublished slug. (`dynamicParams = false` isn't available with Cache Components.)
-  if (!project) notFound();
-
+/** Full case study and version history for one project, shown in the gallery's reader. */
+export function CaseStudy({ project }: { project: PortfolioProject }) {
   return (
-    <div className="space-y-14">
-      {/* Overview */}
+    <div className="space-y-12">
       <section>
-        <Link href="/projects" className="text-sm text-ink-faint hover:text-celadon-deep">
-          ← All projects
-        </Link>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <span className="bg-celadon-wash px-3 py-1 text-[11px] uppercase tracking-[0.15em] text-celadon-deep">
-            {statusLabel[project.status]}
-          </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="bg-celadon-wash px-3 py-1 text-[11px] uppercase tracking-[0.15em] text-celadon-deep">{statusLabel[project.status]}</span>
           {project.github && (
             <a href={project.github} className="text-sm text-ink-faint hover:text-celadon-deep">
               GitHub ↗
             </a>
           )}
         </div>
-        <h1 className="mt-4 font-serif text-5xl tracking-tight text-ink">{project.title}</h1>
+        <h2 className="mt-4 font-serif text-4xl tracking-tight text-ink md:text-5xl">{project.title}</h2>
         <p className="mt-4 max-w-2xl font-serif text-xl leading-relaxed text-ink-soft">{project.intro}</p>
         <p className="mt-5 text-[11px] uppercase tracking-[0.15em] text-celadon-deep">{project.tags.join(" · ")}</p>
       </section>
 
-      {/* Case study: placeholder text until `caseStudy` is filled in */}
       <section>
         <SectionHeading>Case study</SectionHeading>
         <dl className="mt-6 grid gap-6 md:grid-cols-2">
@@ -72,18 +48,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </dl>
       </section>
 
-      {/* Evolution: one block per version, oldest first */}
       {project.versions.length > 0 && (
         <section>
           <SectionHeading>Evolution</SectionHeading>
           <ol className="mt-8 space-y-12 border-l border-celadon pl-8">
             {project.versions.map((v) => (
               <li key={v.version} className="relative">
-                <span className="absolute -left-[37px] top-2 h-2.5 w-2.5 bg-seal" />
+                <span className="absolute -left-[38px] top-2 h-3 w-3 rotate-45 bg-seal" />
                 <p className="text-sm text-ink-faint">
                   <span className="font-medium text-celadon-deep">{v.version}</span> · {v.date}
                 </p>
-                <h3 className="mt-1 font-serif text-2xl text-ink">{v.title}</h3>
+                <h4 className="mt-1 font-serif text-2xl text-ink">{v.title}</h4>
                 <p className="mt-2 max-w-2xl leading-relaxed text-ink-soft">{v.summary}</p>
 
                 {v.changes.length > 0 && (
