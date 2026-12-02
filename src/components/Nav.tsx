@@ -45,21 +45,21 @@ export function Nav() {
   }
 
   return (
-    <header ref={watch} className="sticky top-0 z-20 border-b border-ink bg-paper/95 backdrop-blur">
+    <header ref={watch} className="sticky top-0 z-20 border-b border-ink bg-ink">
       <nav aria-label="Sections" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
         {/* "#top" scrolls to the top of the page without needing a target element. */}
-        <a href="#top" className="flex shrink-0 items-center gap-3 font-serif text-xl text-ink">
+        <a href="#top" className="flex shrink-0 items-center gap-3 font-serif text-xl text-jasmine">
           <Seal size={38} />
           <span className="hidden sm:inline">Tina Zeng</span>
         </a>
-        <ul className="flex gap-0.5 text-sm font-medium text-ink sm:gap-1">
+        <ul className="flex gap-0.5 text-sm font-medium text-jasmine sm:gap-1">
           {links.map((l) => (
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
                 aria-current={active === l.id ? "true" : undefined}
                 className={`block border px-2.5 py-1.5 transition-colors sm:px-3 ${
-                  active === l.id ? "border-ink bg-pop" : "border-transparent hover:border-ink"
+                  active === l.id ? "border-pop bg-pop text-ink" : "border-transparent hover:border-jasmine"
                 }`}
               >
                 {l.label}

@@ -6,7 +6,7 @@ export const researchAgents: PortfolioProject = {
   title: "Agentic research workflows",
   intro: "LLM workflows that search the web to research entities and find their trigger words. 97% cheaper, hours to minutes.",
   status: "complete",
-  context: "Professional work · Signal AI",
+  context: "Professional work",
   tags: ["Agents", "LLMs", "Automation"],
   published: true,
   caseStudy: {

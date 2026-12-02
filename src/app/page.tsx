@@ -57,14 +57,9 @@ export default function Home() {
             <a href="#projects" className="bg-pop px-7 py-3.5 font-semibold text-ink shadow-[5px_5px_0_var(--color-navy)] transition hover:-translate-y-0.5 hover:bg-jasmine">
               Explore Projects ↘
             </a>
-            {[github, linkedin].map(
-              (l) =>
-                l && (
-                  <a key={l.url} href={l.url} className="border-b-2 border-ink pb-1 font-semibold text-ink hover:border-jasmine hover:text-jasmine">
-                    {l.label} ↗
-                  </a>
-                ),
-            )}
+            <a href="#about" className="border border-ink bg-jasmine px-7 py-3.5 font-semibold text-ink shadow-[5px_5px_0_var(--color-navy)] transition hover:-translate-y-0.5 hover:bg-pop">
+              About Me ↘
+            </a>
           </div>
         </div>
       </section>
@@ -149,7 +144,7 @@ export default function Home() {
       )}
 
       {/* ---------- Contact ---------- */}
-      <section id="contact" className="ruled scroll-mt-16 text-jasmine">
+      <section id="contact" className="scroll-mt-16 bg-navy text-jasmine">
         <div className={`${container} py-20`}>
           <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em]">
             <span className="bg-celadon px-2.5 py-1.5 font-mono text-ink">No. 04</span>

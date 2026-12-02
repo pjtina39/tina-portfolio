@@ -6,7 +6,7 @@ export const modelEvaluation: PortfolioProject = {
   title: "Model evaluation at scale",
   intro: "Reproducible LLM benchmarks on AWS Bedrock that informed the choice of production model and found a potential 25% cost saving.",
   status: "complete",
-  context: "Professional work · Signal AI",
+  context: "Professional work",
   tags: ["Benchmarking", "AWS Bedrock", "DVC", "Classification"],
   published: true,
   caseStudy: {

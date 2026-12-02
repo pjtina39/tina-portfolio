@@ -6,7 +6,7 @@ export const entityResolution: PortfolioProject = {
   title: "Entity resolution with LLMs",
   intro: "Matches client company lists to a company database at 94–97% agreement with human annotators. Days of manual work, now minutes.",
   status: "complete",
-  context: "Professional work · Signal AI",
+  context: "Professional work",
   tags: ["LLMs", "NLP", "Evaluation", "Data pipelines"],
   published: true,
   caseStudy: {

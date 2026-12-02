@@ -50,20 +50,14 @@ body {
  * keep the normal hand. PetalTrail drops the petals below behind the mouse.
  */
 html {
-  cursor: url("/cursors/jasmine-tea.png") 20 20, auto;
-  cursor: image-set(url("/cursors/jasmine-tea.png") 1x, url("/cursors/jasmine-tea@2x.png") 2x) 20 20, auto;
+  cursor: url("/cursors/jasmine-bud.png") 6 6, auto;
+  cursor: image-set(url("/cursors/jasmine-bud.png") 1x, url("/cursors/jasmine-bud@2x.png") 2x) 6 6, auto;
 }
 a, button { cursor: pointer; }
 
 ::selection {
   background: var(--color-pop);
   color: var(--color-ink);
-}
-
-/* Fine vertical rules for dark panels: woodblock column rules, or a pinstripe. */
-.ruled {
-  background-color: var(--color-navy);
-  background-image: repeating-linear-gradient(90deg, transparent 0 71px, rgb(214 236 240 / 0.07) 71px 72px);
 }
 
 /* One fallen petal of the cursor trail: a white teardrop with a soft grey-green edge. */
