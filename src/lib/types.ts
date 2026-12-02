@@ -11,7 +11,10 @@ export interface Profile {
   /** skills grouped into a few named categories */
   toolkit?: { group: string; items: string[] }[];
   location: string;
+  /** CV version of the profile summary */
   summary: string;
+  /** summary shown in the website's About me section; leave empty to show none */
+  webSummary?: string;
   links: { label: string; url: string }[];
   /** public contact address for the Contact section; leave out to hide the link */
   email?: string;

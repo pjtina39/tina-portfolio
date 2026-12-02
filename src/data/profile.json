@@ -1,10 +1,11 @@
 {
   "name": "Tina Zeng",
   "headline": "Applied AI · Data Science",
-  "tagline": "Building AI that delivers real-world impact.",
-  "intro": "I combine applied AI research, data science and product thinking to build, evaluate and deliver AI solutions that solve real business problems.",
+  "tagline": "A naturally curious doer who sees learning as a way of life.",
+  "intro": "I explore, evaluate and build AI solutions, bringing together research, technology and real-world applications.",
   "location": "London, UK",
   "summary": "With over seven years of experience across product, data analytics and applied AI, I combine mathematical foundations, technical problem-solving and business understanding to deliver practical solutions.",
+  "webSummary": "I enjoy diving into technical details without losing sight of the bigger picture — understanding not just how something works, but why it matters.\n\nMy experience in startups has shaped how I work: thinking beyond defined roles, taking ownership and turning ideas into reality.",
   "toolkit": [
     {
       "group": "Applied AI",

@@ -49,17 +49,17 @@ export default function Home() {
             <span className="h-2.5 w-2.5 bg-cherry" aria-hidden />
             {profile.headline} · {profile.location.split(",")[0]}
           </p>
-          <h1 className="mt-6 whitespace-nowrap font-serif text-6xl leading-none tracking-tight text-white sm:text-8xl md:text-9xl">Tina Zeng</h1>
-          <p className="mt-8 max-w-3xl text-balance font-serif text-3xl leading-[1.15] text-ink md:text-5xl">
-            Building AI that delivers real-world impact.
-          </p>
+          <h1 className="mt-6 whitespace-nowrap font-serif text-6xl leading-none tracking-tight text-white sm:text-8xl md:text-9xl">{profile.name}</h1>
+          {profile.tagline && (
+            <p className="mt-8 max-w-3xl text-balance font-serif text-3xl leading-[1.15] text-ink md:text-5xl">{profile.tagline}</p>
+          )}
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink">{profile.intro}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 text-sm">
-            <a href="#projects" className="bg-pop px-7 py-3.5 font-semibold text-ink shadow-[5px_5px_0_var(--color-navy)] transition hover:-translate-y-0.5 hover:bg-jasmine">
-              Explore Projects ↘
-            </a>
             <a href="#about" className="border border-ink bg-jasmine px-7 py-3.5 font-semibold text-ink shadow-[5px_5px_0_var(--color-navy)] transition hover:-translate-y-0.5 hover:bg-pop">
               About Me ↘
+            </a>
+            <a href="#projects" className="border border-ink bg-jasmine px-7 py-3.5 font-semibold text-ink shadow-[5px_5px_0_var(--color-navy)] transition hover:-translate-y-0.5 hover:bg-pop">
+              Explore Projects ↘
             </a>
           </div>
         </div>
@@ -71,7 +71,9 @@ export default function Home() {
           <SectionHead no="01" label="About me">
             Technical depth. Commercial perspective.
           </SectionHead>
-          <p className="mt-8 max-w-3xl border-l-4 border-celadon pl-6 text-xl leading-relaxed text-ink-soft">{profile.summary}</p>
+          {profile.webSummary && (
+            <p className="mt-8 max-w-3xl whitespace-pre-line border-l-4 border-celadon pl-6 text-xl leading-relaxed text-ink-soft">{profile.webSummary}</p>
+          )}
         </div>
 
         <Block title="Experience">
