@@ -15,12 +15,12 @@ export function Seal({ size = 34, className = "" }: { size?: number; className?:
       <defs>
         <filter id="seal-block" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="11" result="grain" />
-          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 16 -11.5" result="specks" />
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 16 -12.3" result="specks" />
           <feComposite in="SourceGraphic" in2="specks" operator="out" />
         </filter>
         <filter id="seal-cut" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="23" result="wear" />
-          <feColorMatrix in="wear" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -9.5" result="gaps" />
+          <feColorMatrix in="wear" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -10.15" result="gaps" />
           <feComposite in="SourceGraphic" in2="gaps" operator="out" />
         </filter>
       </defs>
