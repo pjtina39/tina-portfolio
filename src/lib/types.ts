@@ -31,7 +31,10 @@ export interface Role {
   org: string;
   start: string;
   end: string;
+  /** CV version of the role description */
   summary: string;
+  /** short description shown on the website; leave empty to show none */
+  webSummary?: string;
   highlights: Highlight[];
 }
 
