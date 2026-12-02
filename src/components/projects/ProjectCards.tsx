@@ -87,7 +87,7 @@ export function ProjectCards({ projects }: { projects: PortfolioProject[] }) {
       {projects.map((p, i) => {
         const done = p.status === "complete";
         return (
-          <details key={p.slug} className="group border border-ink bg-jasmine shadow-[6px_6px_0_var(--color-navy)] open:shadow-[6px_6px_0_var(--color-celadon)]">
+          <details key={p.slug} className="xuan group border border-ink shadow-[6px_6px_0_var(--color-navy)] open:shadow-[6px_6px_0_var(--color-celadon)]">
             <summary className="block cursor-pointer list-none p-6 md:p-8 [&::-webkit-details-marker]:hidden">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <span className="font-mono text-xs text-celadon-deep">{String(i + 1).padStart(2, "0")}</span>

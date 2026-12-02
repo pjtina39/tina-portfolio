@@ -49,6 +49,13 @@ body {
   color: var(--color-ink);
 }
 
+/* Xuan paper (宣纸) for the case study cards: a warm sheet with faint clouding and long fibres. */
+.xuan {
+  background-color: #fbf8ee;
+  background-image: url("/textures/xuan.svg");
+  background-size: 480px 480px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
