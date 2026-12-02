@@ -49,7 +49,7 @@ export default function Home() {
             <span className="h-2.5 w-2.5 bg-cherry" aria-hidden />
             {profile.headline} · {profile.location.split(",")[0]}
           </p>
-          <h1 className="mt-6 whitespace-nowrap font-serif text-6xl leading-none tracking-tight text-ink sm:text-8xl md:text-9xl">Tina Zeng</h1>
+          <h1 className="mt-6 whitespace-nowrap font-serif text-6xl leading-none tracking-tight text-white sm:text-8xl md:text-9xl">Tina Zeng</h1>
           <p className="mt-8 max-w-3xl text-balance font-serif text-3xl leading-[1.15] text-ink md:text-5xl">
             Building AI that delivers real-world impact.
           </p>
