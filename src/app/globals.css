@@ -44,6 +44,11 @@ body {
   background-attachment: fixed, fixed, scroll;
 }
 
+/* Jasmine cursor: the flower itself, centred on the pointer. Links keep the hand. */
+html {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-16 -16 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='100%25' r='100%25'%3E%3Cstop offset='0' stop-color='%23eef4dc'/%3E%3Cstop offset='.2' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23f1eee4'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg transform='rotate(12) scale(13)'%3E%3Cpath transform='rotate(0) translate(.06 0)' d='M0,0 C-0.16,-0.15 -0.31,-0.5 -0.27,-0.76 C-0.23,-0.96 -0.07,-1.06 0.03,-1.12 C0.13,-1.01 0.29,-0.84 0.29,-0.6 C0.29,-0.32 0.14,-0.12 0,0 Z' fill='url(%23g)' stroke='%239a9582' stroke-width='.05'/%3E%3Cpath transform='rotate(72) translate(.06 0)' d='M0,0 C-0.16,-0.15 -0.31,-0.5 -0.27,-0.76 C-0.23,-0.96 -0.07,-1.06 0.03,-1.12 C0.13,-1.01 0.29,-0.84 0.29,-0.6 C0.29,-0.32 0.14,-0.12 0,0 Z' fill='url(%23g)' stroke='%239a9582' stroke-width='.05'/%3E%3Cpath transform='rotate(144) translate(.06 0)' d='M0,0 C-0.16,-0.15 -0.31,-0.5 -0.27,-0.76 C-0.23,-0.96 -0.07,-1.06 0.03,-1.12 C0.13,-1.01 0.29,-0.84 0.29,-0.6 C0.29,-0.32 0.14,-0.12 0,0 Z' fill='url(%23g)' stroke='%239a9582' stroke-width='.05'/%3E%3Cpath transform='rotate(216) translate(.06 0)' d='M0,0 C-0.16,-0.15 -0.31,-0.5 -0.27,-0.76 C-0.23,-0.96 -0.07,-1.06 0.03,-1.12 C0.13,-1.01 0.29,-0.84 0.29,-0.6 C0.29,-0.32 0.14,-0.12 0,0 Z' fill='url(%23g)' stroke='%239a9582' stroke-width='.05'/%3E%3Cpath transform='rotate(288) translate(.06 0)' d='M0,0 C-0.16,-0.15 -0.31,-0.5 -0.27,-0.76 C-0.23,-0.96 -0.07,-1.06 0.03,-1.12 C0.13,-1.01 0.29,-0.84 0.29,-0.6 C0.29,-0.32 0.14,-0.12 0,0 Z' fill='url(%23g)' stroke='%239a9582' stroke-width='.05'/%3E%3Ccircle r='.16' fill='%23d6e2a8'/%3E%3Ccircle r='.06' fill='%23c9ad45'/%3E%3C/g%3E%3C/svg%3E") 16 16, auto;
+}
+
 ::selection {
   background: var(--color-celadon-wash);
   color: var(--color-ink);
@@ -80,24 +85,21 @@ body {
 }
 
 /* ---------- motion ---------- */
-@keyframes sail {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  50% { transform: translate(4px, -2px) rotate(-1.5deg); }
-}
-@keyframes swell {
-  to { stroke-dashoffset: -36; }
-}
-@keyframes mist {
-  0%, 100% { opacity: 0.55; transform: translateX(0); }
-  50% { opacity: 0.85; transform: translateX(8px); }
-}
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
 }
-.sail { animation: sail 7s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-.swell { stroke-dasharray: 10 8; animation: swell 5s linear infinite; }
-.mist { animation: mist 12s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(3px, -5px) rotate(8deg); }
+}
+@keyframes scent {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  30% { opacity: 0.7; }
+  100% { stroke-dashoffset: -60; opacity: 0; transform: translateY(-14px); }
+}
+.float { animation: float 9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.scent { stroke-dasharray: 18 60; animation: scent 6s ease-out infinite; }
 .hero-in > * { animation: fade-up 0.8s cubic-bezier(.2,.7,.2,1) both; }
 .hero-in > *:nth-child(2) { animation-delay: .08s; }
 .hero-in > *:nth-child(3) { animation-delay: .16s; }
@@ -107,7 +109,8 @@ body {
 .reveal.is-visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sail, .swell, .mist, .hero-in > * { animation: none; }
+  .float, .scent, .hero-in > * { animation: none; }
+  .scent { opacity: 0.4; }
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }

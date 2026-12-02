@@ -1,9 +1,15 @@
 // Decorative background for the top of the page. Nothing literal: soft ink-wash
 // ridges (Song landscape painting) blurred into the paper, the faint ring of a
-// manuscript roundel, wave arcs, and a few scattered jasmine petals.
+// manuscript roundel, wave arcs, and a few jasmine flowers and buds.
 
-const petals: [number, number, number, number][] = [
-  [1040, 120, 20, 1], [1180, 260, -30, 0.8], [880, 70, 60, 0.7], [1320, 150, 10, 0.9], [760, 210, -50, 0.6],
+import { JasmineBud, JasmineDefs, JasmineFlower } from "@/components/Jasmine";
+
+// [x, y, size, rotation, animation delay]
+const flowers: [number, number, number, number, number][] = [
+  [1040, 128, 22, 14, 0], [1200, 300, 17, -22, -3], [880, 74, 14, 40, -6], [1338, 150, 19, 4, -2], [770, 226, 12, -36, -8],
+];
+const buds: [number, number, number, number][] = [
+  [1066, 160, 14, 38], [1360, 186, 12, -20], [902, 96, 10, 60],
 ];
 
 export function InkBackdrop() {
@@ -36,6 +42,7 @@ export function InkBackdrop() {
           <filter id="wash" x="-20%" y="-200%" width="140%" height="500%">
             <feGaussianBlur stdDeviation="14" />
           </filter>
+          <JasmineDefs />
           <filter id="wash-soft" x="-10%" y="-10%" width="120%" height="120%">
             <feGaussianBlur stdDeviation="6" />
           </filter>
@@ -66,14 +73,17 @@ export function InkBackdrop() {
           </g>
         </g>
 
-        {/* a few jasmine petals drifting across */}
-        {petals.map(([x, y, a, s]) => (
-          <g key={`${x}-${y}`} transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`} opacity="0.55">
-            {[0, 72, 144, 216, 288].map((r) => (
-              <ellipse key={r} cy="-7" rx="3.6" ry="7" fill="#fffdf6" stroke="#a8843f" strokeOpacity="0.35" strokeWidth="0.6" transform={`rotate(${r})`} />
-            ))}
-            <circle r="1.8" fill="#a8843f" fillOpacity="0.5" />
-          </g>
+        {/* jasmine: fresh flowers and buds drifting slowly, with faint rising wisps of scent */}
+        <g fill="none" stroke="#9dbcae" strokeWidth="1" strokeLinecap="round">
+          {flowers.slice(0, 4).map(([x, y], i) => (
+            <path key={x} className="scent" style={{ animationDelay: `${i * -1.6}s` }} d={`M${x + 4},${y - 18} q-10,-14 0,-28 q10,-14 0,-28`} />
+          ))}
+        </g>
+        {buds.map(([x, y, s, r]) => (
+          <JasmineBud key={`b${x}`} x={x} y={y} size={s} rotate={r} />
+        ))}
+        {flowers.map(([x, y, s, r, d]) => (
+          <JasmineFlower key={x} x={x} y={y} size={s} rotate={r} className="float" style={{ animationDelay: `${d}s` }} />
         ))}
       </svg>
     </div>
