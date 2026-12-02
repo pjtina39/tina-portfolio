@@ -50,8 +50,8 @@ body {
  * keep the normal hand. PetalTrail drops the petals below behind the mouse.
  */
 html {
-  cursor: url("/cursors/jasmine-bud.png") 6 7, auto;
-  cursor: image-set(url("/cursors/jasmine-bud.png") 1x, url("/cursors/jasmine-bud@2x.png") 2x) 6 7, auto;
+  cursor: url("/cursors/jasmine-tea.png") 20 20, auto;
+  cursor: image-set(url("/cursors/jasmine-tea.png") 1x, url("/cursors/jasmine-tea@2x.png") 2x) 20 20, auto;
 }
 a, button { cursor: pointer; }
 
