@@ -165,7 +165,7 @@
       "start": "Jun 2025",
       "end": "Present",
       "summary": "Rigorous experiments on production questions: testing retrieval components and new models under production-realistic conditions to inform engineering decisions on quality, cost and feasibility.",
-      "webSummary": "Building and evaluating AI solutions across LLMs, decision models and agentic workflows. My work focuses on reproducible experimentation, model benchmarking and translating research into practical applications.",
+      "webSummary": "Built and evaluated AI solutions across LLMs, decision models and agentic workflows. Focused on reproducible experimentation, model benchmarking and translating research into practical applications.",
       "highlights": [
         {
           "text": "Led an AI-powered entity-resolution pipeline matching client company lists to an internal database with 94–97% agreement with human annotators, cutting manual matching from 6.5 days per 1,000 companies to minutes (5,000 entities in under 30 minutes, about $0.0005 per entity).",
