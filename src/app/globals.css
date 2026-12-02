@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 /*
- * Palette: China and Britain, blended. Four colour styles share one set of
- * tokens; `data-theme` on <html> picks one (navy and red is the default).
- *   ink     dark colour: headings, the numbers band, the main button
- *   seal    accent that is readable as text on paper
- *   pop     bright accent for fills, edges and the dark band
- *   celadon the Song glaze green, kept as the quiet second colour
- * The TZ seal in the header stays vermilion in every style.
+ * Palette: navy and jasmine yellow on near-white paper, with celadon green.
+ *   ink     navy: headings, the numbers band, the main button
+ *   seal    accent used for text (navy, so it stays readable on paper)
+ *   pop     jasmine yellow, for fills, edges and the dark band
+ *   celadon the Song glaze green, the quiet second colour
+ * Yellow is too pale to read as text on paper, so emphasis (.emph) is navy
+ * text on a yellow marker stroke. The TZ seal in the header stays vermilion.
  */
 @theme inline {
   --font-sans: var(--font-geist-sans);
@@ -26,46 +26,17 @@
   --color-celadon: #9dbcae;
   --color-celadon-wash: #dde8e0;
   --color-celadon-deep: #2c6454;
-  --color-seal: #c22a2e;
-  --color-pop: #c22a2e;
-  --color-band-accent: #f0b9b3;
+  --color-seal: #12213f;
+  --color-pop: #f4c430;
+  --color-band-accent: #f4c430;
   --color-band-text: #d5dbe6;
   --color-rule: #dbd6c9;
 }
 
-/* Rolex green and white, with gold. */
-html[data-theme="green"] {
-  --color-paper: #fbfaf6;
-  --color-ink: #0b4a35;
-  --color-ink-hover: #0f6045;
-  --color-ink-soft: #2f4a40;
-  --color-ink-faint: #56695f;
-  --color-celadon-deep: #0b6b4b;
-  --color-seal: #86621a;
-  --color-pop: #c9a14a;
-  --color-band-accent: #e6cc86;
-  --color-band-text: #d6e4dc;
-  --color-rule: #d9dccf;
+.emph {
+  color: var(--color-ink);
+  background: linear-gradient(transparent 62%, var(--color-pop) 62% 92%, transparent 92%);
 }
-
-/* Navy with emerald green. */
-html[data-theme="navy-green"] {
-  --color-celadon-deep: #0b7a53;
-  --color-seal: #0b7a53;
-  --color-pop: #17a673;
-  --color-band-accent: #7fe3bb;
-}
-
-/* Navy with jasmine yellow. Yellow is too pale to read as text on paper, so
-   emphasis is navy text on a yellow marker stroke. */
-html[data-theme="yellow"] {
-  --color-seal: #12213f;
-  --color-pop: #f4c430;
-  --color-band-accent: #f4c430;
-  --emph-bg: linear-gradient(transparent 62%, #f4c430 62% 92%, transparent 92%);
-}
-
-.emph { color: var(--color-seal); background: var(--emph-bg, none); }
 
 html {
   background: var(--color-paper);
@@ -81,17 +52,14 @@ body {
 }
 
 /*
- * Jasmine cursor: the only jasmine on the site. Six drawings live in
- * public/cursors; `data-cursor` on <html> picks one (tea is the default).
- * Links and buttons keep the normal hand.
+ * Jasmine cursor: the only jasmine on the site, drawn in a Chinese
+ * ink-painting manner. The bloom is the pointer tip. Links and buttons keep
+ * the normal hand.
  */
-html { cursor: url("/cursors/jasmine-tea.png") 20 20, auto; cursor: image-set(url("/cursors/jasmine-tea.png") 1x, url("/cursors/jasmine-tea@2x.png") 2x) 20 20, auto; }
-html[data-cursor="tea-leaf"] { cursor: url("/cursors/jasmine-tea-leaf.png") 21 16, auto; cursor: image-set(url("/cursors/jasmine-tea-leaf.png") 1x, url("/cursors/jasmine-tea-leaf@2x.png") 2x) 21 16, auto; }
-html[data-cursor="stem"] { cursor: url("/cursors/jasmine-stem.png") 15 15, auto; cursor: image-set(url("/cursors/jasmine-stem.png") 1x, url("/cursors/jasmine-stem@2x.png") 2x) 15 15, auto; }
-html[data-cursor="sprig"] { cursor: url("/cursors/jasmine-sprig.png") 15 15, auto; cursor: image-set(url("/cursors/jasmine-sprig.png") 1x, url("/cursors/jasmine-sprig@2x.png") 2x) 15 15, auto; }
-html[data-cursor="ink"] { cursor: url("/cursors/jasmine-ink.png") 14 14, auto; cursor: image-set(url("/cursors/jasmine-ink.png") 1x, url("/cursors/jasmine-ink@2x.png") 2x) 14 14, auto; }
-html[data-cursor="ink-colour"] { cursor: url("/cursors/jasmine-ink-colour.png") 14 14, auto; cursor: image-set(url("/cursors/jasmine-ink-colour.png") 1x, url("/cursors/jasmine-ink-colour@2x.png") 2x) 14 14, auto; }
-html[data-cursor="none"] { cursor: auto; }
+html {
+  cursor: url("/cursors/jasmine-ink.png") 14 14, auto;
+  cursor: image-set(url("/cursors/jasmine-ink.png") 1x, url("/cursors/jasmine-ink@2x.png") 2x) 14 14, auto;
+}
 a, button { cursor: pointer; }
 
 ::selection {

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { EB_Garamond, Geist, Geist_Mono, Uncial_Antiqua } from "next/font/google";
-import { ReviewPicker } from "@/components/ReviewPicker";
 import { Nav } from "@/components/Nav";
 import { Ornament } from "@/components/Ornament";
 import { PlaceholderBanner } from "@/components/PlaceholderBanner";
@@ -26,7 +25,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-16">{children}</main>
         <footer className="mx-auto w-full max-w-5xl px-6 pb-12">
           <Ornament />
-          <ReviewPicker />
           <p className="mt-8 text-xs text-ink-faint">Built with Next.js and TypeScript · Deployed on Vercel via GitHub Actions CI</p>
         </footer>
       </body>
