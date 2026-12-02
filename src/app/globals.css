@@ -11,9 +11,9 @@
  * The deep blue with red and white is also the British side of the page.
  */
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-baskerville);
+  --font-serif: var(--font-fraunces);
 }
 
 @theme {
@@ -40,7 +40,7 @@ html {
 }
 
 body {
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   background-color: var(--color-paper);
 }
 
